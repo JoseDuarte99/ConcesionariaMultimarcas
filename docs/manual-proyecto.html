@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual del Proyecto · Concesionaria Multimarcas</title>
+<style>
+:root {
+  --bg-0: #050a14;
+  --bg-1: #08101e;
+  --surface: #0b1324;
+  --surface-2: #0f172a;
+  --border: rgba(56, 189, 248, 0.16);
+  --accent: #38bdf8;
+  --accent-2: #0ea5e9;
+  --text: #f8fafc;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --hero-glow: radial-gradient(60% 80% at 20% 0%, rgba(56,189,248,0.18), transparent 70%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-0);
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+code, pre, .mono { font-family: "Consolas", "Courier New", monospace; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5,10,20,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 0;
+}
+.eyebrow {
+  text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0.18em; font-size: 0.72rem; font-weight: 600;
+}
+.site-title { margin: 2px 0 0; font-size: 1.15rem; color: var(--text); }
+.site-sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.nav-quick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-quick a {
+  padding: 6px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 0.82rem; color: var(--text-soft);
+  background: var(--surface);
+}
+.nav-quick a.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.08); }
+
+/* Stack bar */
+.stack-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.stack-label { font-family: "Consolas", monospace; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
+.pill {
+  padding: 4px 12px; border-radius: 999px; border: 1px solid var(--accent);
+  color: var(--accent); font-size: 0.78rem; background: rgba(56,189,248,0.06);
+}
+
+/* Info banner */
+.info-banner {
+  margin: 18px 0 0; padding: 14px 18px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.88rem; color: var(--text-soft);
+}
+.info-banner strong { color: var(--accent); }
+
+/* Hero */
+.hero {
+  margin: 24px 0 32px; padding: 32px; border-radius: 16px;
+  background: var(--hero-glow), var(--bg-1);
+  border: 1px solid var(--border);
+}
+.hero .eyebrow { margin-bottom: 8px; }
+.hero h1 { font-size: 2rem; margin: 0 0 10px; color: var(--text); }
+.hero p { max-width: 720px; color: var(--text-soft); margin: 0 0 18px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 9px 18px; border-radius: 10px;
+  border: 1px solid var(--border); font-size: 0.9rem; cursor: pointer;
+  background: var(--surface); color: var(--text-soft);
+}
+.btn-primary { background: var(--accent); color: #050a14; border-color: var(--accent); font-weight: 600; }
+.btn-secondary { background: transparent; }
+
+/* Sections */
+section.block { margin: 36px 0; }
+.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.section-num { color: var(--accent); font-family: "Consolas", monospace; font-size: 0.95rem; font-weight: 700; }
+.section-title { margin: 0; font-size: 1.4rem; color: var(--text); }
+.section-desc { color: var(--muted); margin: 0 0 18px; font-size: 0.92rem; }
+
+/* Accordion */
+.accordion { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 10px; background: var(--surface); }
+.accordion-header {
+  width: 100%; text-align: left; padding: 14px 18px;
+  background: transparent; border: 0; color: var(--text);
+  font-size: 0.98rem; font-weight: 600; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.accordion-header:hover { background: rgba(56,189,248,0.04); }
+.accordion-header .chev { color: var(--accent); transition: transform 0.2s; }
+.accordion.open .accordion-header .chev { transform: rotate(90deg); }
+.accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+.accordion.open .accordion-body { max-height: 2000px; }
+.accordion-content { padding: 0 18px 18px; color: var(--text-soft); font-size: 0.9rem; }
+.accordion-content p { margin: 8px 0; }
+.accordion-content ul { margin: 6px 0; padding-left: 20px; }
+.accordion-content li { margin: 4px 0; }
+
+/* Code block */
+.code-block { position: relative; margin: 10px 0; }
+.code-block pre {
+  margin: 0; padding: 14px 16px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+  color: #e2e8f0;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); font-size: 0.72rem; cursor: pointer;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 12px; }
+.card {
+  padding: 16px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border);
+}
+.card h4 { margin: 0 0 6px; color: var(--accent); font-size: 0.95rem; }
+.card p { margin: 0; font-size: 0.85rem; color: var(--text-soft); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--accent); font-weight: 600; }
+
+/* Footer */
+footer { margin: 40px 0 20px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 720px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .nav-quick { justify-content: flex-start; }
+  .hero h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div>
+      <div class="eyebrow">TFI · PROGRAMACIÓN II · UTN FRRE</div>
+      <div class="site-title">Concesionaria Multimarcas</div>
+      <p class="site-sub">Manual del proyecto · Java 21 · Arquitectura en capas</p>
+    </div>
+    <nav class="nav-quick">
+      <a href="#bloque1" class="active">Ejes TFI</a>
+      <a href="#bloque2">Conceptos</a>
+      <a href="#bloque3">Manual</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stack-bar">
+    <span class="stack-label">STACK DEL TFI</span>
+    <span class="pill">Java 21</span>
+    <span class="pill">POO</span>
+    <span class="pill">Arquitectura en Capas</span>
+    <span class="pill">Persistencia .txt</span>
+    <span class="pill">Excepciones</span>
+  </div>
+
+  <div class="info-banner">
+    <strong>HTML único y autocontenido:</strong> este documento no depende de CDNs, fuentes externas ni build. Incluye acordeones, fragmentos de código copiables y navegación interactiva; todo el CSS y JavaScript está inline.
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">TFI · PROGRAMACIÓN II · UTN FRRE</div>
+    <h1>Sistema de Gestión de Concesionaria Multimarcas</h1>
+    <p>Aplicación de consola en Java 21 para administrar el stock de vehículos nuevos (0 km) y usados (con kilometraje), con catálogos dinámicos de marcas, carrocerías y estilos, persistencia en archivos de texto y arquitectura estricta Diseño vs. Negocio.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#bloque1">Ver ejes del TFI</a>
+      <a class="btn btn-secondary" href="#bloque3">Manual de uso</a>
+    </div>
+  </section>
+
+  <!-- BLOQUE 1 -->
+  <section class="block" id="bloque1">
+    <div class="section-head">
+      <span class="section-num">01 ·</span>
+      <h2 class="section-title">Ejes Temáticos del TFI</h2>
+    </div>
+    <p class="section-desc">Cada eje de la consigna vinculado con las clases, paquetes y decisiones técnicas reales del repositorio.</p>
+
+    <!-- Eje 1 -->
+    <div class="accordion">
+      <button class="accordion-header">1 · Dominio & Abstracción <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> incluido en el modelado del dominio. <strong>Clases:</strong> <code>negocio.modelo.Vehiculo</code> (abstracta), <code>Auto</code>, <code>Camioneta</code>, <code>Motocicleta</code>.</p>
+        <p>La realidad de la concesionaria se modela con una clase abstracta <code>Vehiculo</code> que concentra marca, modelo, año, color, condición, kilometraje y valor comercial. Las subclases concretas agregan carrocería (Auto/Camioneta) o estilo (Motocicleta).</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public abstract class Vehiculo implements Cotizable {
+    private final String identificador;
+    private MarcaVehiculo marca;
+    private String modelo;
+    private int anio;
+    private String color;
+    private CondicionVehiculo condicion;
+    private int kilometraje;
+    private double valorComercial;
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 2 -->
+    <div class="accordion">
+      <button class="accordion-header">2 · Arquitectura en Capas <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Paquetes:</strong> <code>diseno</code>, <code>negocio.modelo</code>, <code>negocio.servicio</code>, <code>negocio.persistencia</code>, <code>negocio.excepciones</code>, <code>negocio.util</code>.</p>
+        <p>Dependencias unidireccionales: <code>diseno → negocio.servicio → negocio.persistencia</code>; el modelo no depende de las otras capas. <code>Scanner</code>, <code>System.out</code> y <code>System.err</code> viven únicamente en <code>diseno</code>.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>src/
+├── diseno/        # presentación / consola
+└── negocio/
+    ├── modelo/    # entidades, enums, interfaces, excepciones
+    ├── servicio/  # casos de uso y reglas
+    └── persistencia/ # repositorios, archivos</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 3 -->
+    <div class="accordion">
+      <button class="accordion-header">3 · Modelado POJO / JavaBean <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 5%. <strong>Clases:</strong> <code>Vehiculo</code>, <code>MarcaVehiculo</code>, <code>Carroceria</code>, <code>EstiloMotocicleta</code>.</p>
+        <p>Atributos <code>private</code>, constructores que validan invariantes desde el inicio y setters que preservan el estado válido. <code>MarcaVehiculo</code> implementa <code>Serializable</code> y ofrece constructor sin argumentos (contrato JavaBean), aunque la persistencia real es por archivos de texto.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public void setMarca(MarcaVehiculo marca) throws DatoVehiculoInvalidoException {
+    validarNoNulo(marca, "marca");
+    this.marca = marca;
+}
+public void setModelo(String modelo) throws DatoVehiculoInvalidoException {
+    validarTextoNoVacio(modelo, "modelo");
+    this.modelo = FormatoTexto.aMinusculas(modelo);
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 4 -->
+    <div class="accordion">
+      <button class="accordion-header">4 · Herencia y Polimorfismo <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Clases:</strong> <code>Vehiculo</code> (abstracta), <code>Auto</code>, <code>Camioneta</code>, <code>Motocicleta</code>.</p>
+        <p><code>Vehiculo</code> declara el método abstracto <code>getTipoVehiculo()</code>; cada subclase lo sobrescribe devolviendo su constante de <code>TipoVehiculo</code>. <code>toString()</code> y <code>calcularValorComercial()</code> se sobrescriben polimórficamente.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public class Auto extends Vehiculo {
+    private Carroceria carroceria;
+    @Override
+    public TipoVehiculo getTipoVehiculo() {
+        return TipoVehiculo.AUTO;
+    }
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 5 -->
+    <div class="accordion">
+      <button class="accordion-header">5 · Interfaces de Comportamiento <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Interfaz:</strong> <code>negocio.modelo.interfaces.Cotizable</code>, implementada por <code>Vehiculo</code>.</p>
+        <p>Define el contrato <code>calcularValorComercial()</code> sin indicar cómo se calcula; las subclases concretas son responsables de la implementación.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public interface Cotizable {
+    double calcularValorComercial();
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 6 -->
+    <div class="accordion">
+      <button class="accordion-header">6 · Manejo de Excepciones <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Paquete:</strong> <code>negocio.excepciones</code>.</p>
+        <p>Excepciones checked propias del dominio: <code>DatoVehiculoInvalidoException</code>, <code>VehiculoDuplicadoException</code>, <code>VehiculoNoEncontradoException</code>, <code>MarcaDuplicadaException</code>, <code>MarcaEnUsoException</code>, <code>MarcaNoEncontradaException</code>, <code>Carroceria*</code> y <code>EstiloMotocicleta*</code> (duplicado/en uso/no encontrada). Se lanzan en modelo/servicio y se traducen a mensajes en la capa Diseño.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>if (indice.containsKey(vehiculo.getIdentificador())) {
+    throw new VehiculoDuplicadoException(
+        "Ya existe un vehiculo con el identificador " + vehiculo.getIdentificador() + ".");
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 7 -->
+    <div class="accordion">
+      <button class="accordion-header">7 · Tipos Enumerativos (Enums) <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Enums:</strong> <code>CondicionVehiculo</code> (NUEVO/USADO), <code>TipoVehiculo</code> (AUTO/CAMIONETA/MOTOCICLETA).</p>
+        <p>Representan constantes de dominio cerradas. La condición es coherente con el kilometraje: NUEVO = 0 km, USADO = mayor que cero.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public enum CondicionVehiculo {
+    /** Unidad nueva, sin kilometraje de uso. */
+    NUEVO,
+    /** Unidad usada, con kilometraje de uso mayor que cero. */
+    USADO
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 8 -->
+    <div class="accordion">
+      <button class="accordion-header">8 · Interfaz de Consola <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Clases:</strong> <code>diseno.Main</code>, <code>EntradaConsola</code>, <code>EstiloConsola</code>, <code>FormulariosVehiculo</code>.</p>
+        <p>Menú interactivo con validación de data-entry, mensajes con prefijos <code>[OK]</code>/<code>[ERROR]</code>/<code>[AVISO]</code>/<code>[INFO]</code>, catálogos en hasta 5 columnas y condición pedida como <code>N</code>/<code>U</code>.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>sb.append(" [1] Alta de vehiculo").append(LS);
+sb.append(" [2] Modificar vehiculo").append(LS);
+sb.append(" [3] Consultar / listar stock").append(LS);
+sb.append(" [4] Baja de vehiculo").append(LS);
+sb.append(" [5] Gestion de marcas").append(LS);
+sb.append(" [6] Gestion de carrocerias").append(LS);
+sb.append(" [7] Gestion de estilos").append(LS);
+sb.append(" [0] Salir").append(LS);</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 9 -->
+    <div class="accordion">
+      <button class="accordion-header">9 · Wrappers y Conversiones <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 5%. <strong>Clases:</strong> <code>EntradaConsola</code>, <code>FormulariosVehiculo</code>.</p>
+        <p>Parseo de entradas con <code>Integer.parseInt</code> y <code>Double.parseDouble</code>, traduciendo <code>NumberFormatException</code> a mensajes de error sin valores por defecto silenciosos.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>try {
+    return Integer.parseInt(texto);
+} catch (NumberFormatException causa) {
+    System.out.println(EstiloConsola.ERROR
+        + "Se esperaba un numero entero. Reintente.");
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 10 -->
+    <div class="accordion">
+      <button class="accordion-header">10 · Colecciones & Sobreescritura <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Clases:</strong> <code>StockService</code>, <code>Vehiculo</code>, <code>MarcaVehiculo</code>, <code>Carroceria</code>, <code>EstiloMotocicleta</code>.</p>
+        <p><code>List&lt;Vehiculo&gt; stock</code> y <code>Map&lt;String, Vehiculo&gt; indice</code> con clave de identidad estable (identificador normalizado). <code>equals</code>/<code>hashCode</code>/<code>toString</code> sobrescritos coherentemente.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>private final List&lt;Vehiculo&gt; stock;
+private final Map&lt;String, Vehiculo&gt; indice;
+// equals por clase concreta + identificador inmutable
+if (obj == null || getClass() != obj.getClass()) return false;
+return Objects.equals(identificador, otro.identificador);</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 11 -->
+    <div class="accordion">
+      <button class="accordion-header">11 · Persistencia de Datos <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 15%. <strong>Clases:</strong> <code>RepositorioGenerico&lt;T,ID&gt;</code>, <code>RepositorioVehiculos</code>, <code>VehiculoCodec</code>, <code>RepositorioMarcas</code>, <code>RepositorioCarrocerias</code>, <code>RepositorioEstilosMotocicleta</code>.</p>
+        <p>Persistencia en archivos de texto UTF-8 bajo <code>data/</code>. Formato del stock: <code>tipo|identificador|marca|modelo|anio|color|condicion|kilometraje|valorComercial|extra</code> con escape de <code>|</code> y <code>\</code>. <code>asegurarArchivo()</code> crea el archivo si no existe.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>// Formato de registro (VehiculoCodec)
+tipo|identificador|marca|modelo|anio|color|condicion|kilometraje|valorComercial|extra
+// extra = carroceria (Auto/Camioneta) o estilo (Motocicleta)</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 12 -->
+    <div class="accordion">
+      <button class="accordion-header">12 · Uso de Genéricos (Generics) <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 10%. <strong>Interfaz:</strong> <code>RepositorioGenerico&lt;T, ID&gt;</code>.</p>
+        <p>Contrato parametrizado por entidad e identificador, implementado por <code>RepositorioVehiculos</code> (<code>&lt;Vehiculo, String&gt;</code>) y análogos para los catálogos.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>public interface RepositorioGenerico&lt;T, ID&gt; {
+    void guardar(T entidad) throws IOException, VehiculoDuplicadoException;
+    T buscarPorId(ID id) throws IOException, VehiculoNoEncontradoException;
+    List&lt;T&gt; listarTodos() throws IOException;
+    void asegurarArchivo() throws IOException;
+    void eliminar(ID id) throws IOException, VehiculoNoEncontradoException;
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <!-- Eje 13 -->
+    <div class="accordion">
+      <button class="accordion-header">13 · Diagrama de Clases UML <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 5%. <strong>Archivos:</strong> <code>docs/diagrama_clases.puml</code>, <code>docs/diagrama_clases.png</code>.</p>
+        <p>Diagrama PlantUML en notación UML 2.5 con herencia (<code>Vehiculo &lt;|-- Auto</code>), implementación (<code>Cotizable &lt;|.. Vehiculo</code>) y composición/agregación hacia las colecciones.</p>
+      </div></div>
+    </div>
+
+    <!-- Eje 14 -->
+    <div class="accordion">
+      <button class="accordion-header">14 · Documentación del Código <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Pond. rúbrica:</strong> 5%. <strong>Artefactos:</strong> JavaDoc en clases, interfaces, enums, excepciones y métodos públicos; <code>AGENTS.md</code>, <code>README.md</code>, bitácora de IAG.</p>
+        <p>Convenciones de nombrado en español, <code>@param</code>/<code>@return</code>/<code>@throws</code> y documentación de invariantes.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>/**
+ * Centraliza la logica de negocio y la gestion del stock.
+ * @param vehiculo vehiculo a incorporar
+ * @throws VehiculoDuplicadoException si ya existe un vehiculo con el mismo identificador
+ */</code></pre></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2 -->
+  <section class="block" id="bloque2">
+    <div class="section-head">
+      <span class="section-num">02 ·</span>
+      <h2 class="section-title">Recorrido por Conceptos y Arquitectura Clave</h2>
+    </div>
+    <p class="section-desc">Guía didáctica para explicar y defender el proyecto.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Diseño vs. Negocio</h4>
+        <p><code>diseno</code> (menú, captura, parseo inicial, mensajes) es el único lugar con <code>Scanner</code>/<code>System.out</code>. <code>negocio.*</code> no imprime ni lee consola.</p>
+      </div>
+      <div class="card">
+        <h4>Herencia y polimorfismo</h4>
+        <p><code>Vehiculo</code> abstracta con método abstracto <code>getTipoVehiculo()</code>. Las subclases sobrescriben <code>toString()</code> y <code>calcularValorComercial()</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Colecciones e identidad</h4>
+        <p><code>List&lt;Vehiculo&gt; stock</code> + <code>Map&lt;String, Vehiculo&gt; indice</code>. Clave de igualdad: clase concreta + identificador inmutable.</p>
+      </div>
+      <div class="card">
+        <h4>Excepciones propias</h4>
+        <p>Checked, específicas por dominio. Se lanzan en modelo/servicio y se capturan en <code>diseno.Main</code> para mostrar <code>[ERROR]</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Persistencia .txt</h4>
+        <p>UTF-8, formato con separador <code>|</code> y escape. <code>asegurarArchivo()</code> crea el archivo vacío si no existe. Try-with-resources.</p>
+      </div>
+      <div class="card">
+        <h4>Catálogos dinámicos</h4>
+        <p><code>Marca</code>, <code>Carroceria</code>, <code>EstiloMotocicleta</code> se administran en memoria (LinkedHashSet) y se persisten. Borrado bloqueado si está en uso.</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--text);margin-top:24px;">Flujo de una alta de vehículo</h3>
+    <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>1. diseno.Main.darDeAlta() muestra selección de tipo (Auto/Camioneta/Motocicleta).
+2. FormulariosVehiculo.solicitar*() captura datos comunes + carroceria/estilo.
+3. StockService.alta(vehiculo) valida duplicado por identificador e invoca repositorio.guardar().
+4. RepositorioVehiculos escribe el registro en data/stock.txt (VehiculoCodec.codificar).
+5. Se actualizan stock (List) e indice (Map) en memoria.</code></pre></div>
+
+    <h3 style="color:var(--text);margin-top:24px;">Tabla resumen de excepciones propias</h3>
+    <table>
+      <thead><tr><th>Excepción</th><th>Cuándo se lanza</th></tr></thead>
+      <tbody>
+        <tr><td><code>DatoVehiculoInvalidoException</code></td><td>Datos inválidos en modelo/servicio</td></tr>
+        <tr><td><code>VehiculoDuplicadoException</code></td><td>Alta con identificador repetido</td></tr>
+        <tr><td><code>VehiculoNoEncontradoException</code></td><td>Búsqueda/baja con id inexistente</td></tr>
+        <tr><td><code>MarcaDuplicadaException</code></td><td>Alta de marca repetida</td></tr>
+        <tr><td><code>MarcaEnUsoException</code></td><td>Borrado de marca usada en stock</td></tr>
+        <tr><td><code>MarcaNoEncontradaException</code></td><td>Marca inexistente</td></tr>
+        <tr><td><code>Carroceria*Exception</code></td><td>Duplicado / en uso / no encontrada</td></tr>
+        <tr><td><code>EstiloMotocicleta*Exception</code></td><td>Duplicado / en uso / no encontrada</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BLOQUE 3 -->
+  <section class="block" id="bloque3">
+    <div class="section-head">
+      <span class="section-num">03 ·</span>
+      <h2 class="section-title">Manual de Funcionamiento del Sistema</h2>
+    </div>
+    <p class="section-desc">Guía práctica de ejecución y uso.</p>
+
+    <div class="accordion">
+      <button class="accordion-header">Puesta en marcha (Java 21) <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p>Ejecutar con el JAR incluido o compilar desde <code>src/</code>:</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>java -jar ConcesionariaMultimarcas.jar
+# o en Windows:
+ConcesionariaMultimarcas.bat</code></pre></div>
+        <p>Al iniciar se imprimen las marcas cargadas y el estado inicial del stock (nuevos/usados). Los archivos <code>data/*.txt</code> se crean automáticamente si no existen (con marcas por defecto en <code>marcas.txt</code>).</p>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header">Mapa de menús de consola <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p><strong>Menú principal (0–7):</strong></p>
+        <ul>
+          <li>1 Alta de vehículo</li>
+          <li>2 Modificar vehículo</li>
+          <li>3 Consultar / listar stock</li>
+          <li>4 Baja de vehículo</li>
+          <li>5 Gestión de marcas</li>
+          <li>6 Gestión de carrocerías</li>
+          <li>7 Gestión de estilos</li>
+          <li>0 Salir</li>
+        </ul>
+        <p><strong>Consultas (0–6):</strong> listar todo, filtrar por marca, por condición (N/U), por tipo, por rango de precios, buscar por patente, volver.</p>
+        <p><strong>Catálogos (0–3):</strong> listar, agregar, eliminar, volver.</p>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header">Convenciones de entrada <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <ul>
+          <li>Condición comercial: <code>N</code> (nuevo, 0 km) o <code>U</code> (usado, km &gt; 0).</li>
+          <li>Catálogos se muestran en mayúsculas; persistencia en minúsculas.</li>
+          <li>Identificador (patente/código) se normaliza a minúsculas.</li>
+          <li>Confirmaciones: <code>S</code>/<code>N</code>.</li>
+          <li>Valores inválidos se reintentan sin perder el formulario.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header">Gestión de vehículos <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <ul>
+          <li><strong>Alta:</strong> seleccionar tipo, completar datos comunes, elegir marca/carrocería o estilo del catálogo, ingresar valor comercial.</li>
+          <li><strong>Modificar:</strong> por identificador, editar valor comercial o kilometraje.</li>
+          <li><strong>Consultar:</strong> listado ordenado por identificador, filtros y ficha técnica por patente.</li>
+          <li><strong>Baja:</strong> por identificador con confirmación previa.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header">Administración de catálogos y bloqueo de borrado <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p>Los catálogos <code>Marca</code>, <code>Carroceria</code> y <code>EstiloMotocicleta</code> permiten listar, agregar y eliminar. El borrado se bloquea si el valor está en uso en el stock, lanzando <code>*EnUsoException</code> y mostrando <code>[ERROR]</code> en consola.</p>
+        <div class="code-block"><button class="copy-btn">Copiar</button><pre><code>if (stockService != null && stockService.marcaEnUso(existente)) {
+    throw new MarcaEnUsoException("La marca " + existente.getNombre()
+            + " esta en uso en el stock y no puede eliminarse.");
+}</code></pre></div>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header">Manejo de errores <span class="chev">▶</span></button>
+      <div class="accordion-body"><div class="accordion-content">
+        <p>Las excepciones de negocio se traducen a mensajes con prefijo <code>[ERROR]</code> y no detienen el menú. Los errores de E/S se informan indicando que se revise el archivo de datos. Las entradas inválidas se reintentan con <code>[ERROR] ... Reintente.</code>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <footer>
+    Concesionaria Multimarcas · TFI Programación II · UTN FRRe · Documento autocontenido
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.accordion-header').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const code = btn.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(code); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    btn.textContent = 'Copiado';
+    setTimeout(() => btn.textContent = 'Copiar', 1200);
+  });
+});
+
+const navLinks = document.querySelectorAll('.nav-quick a');
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

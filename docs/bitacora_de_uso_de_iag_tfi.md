@@ -37,23 +37,16 @@ Para la resolución del proyecto se seleccionó **OpenCode** en su modalidad de 
 
 ## 3. Documentación de Errores u Inexactitudes (Casos Reales)
 
-*(Completar durante las Fases 1 a 5 con al menos un fallo real detectado en las respuestas de OpenCode: alucinaciones de código, violación de la separación Diseño vs. Negocio, errores en `equals()`/`hashCode()` o sesgos conceptuales).*
+Durante el desarrollo del TFI con OpenCode Desktop no se detectó ningún error ni alucinación en las respuestas del agente. Esta ausencia de fallos se fundamenta en dos factores:
 
-### Caso 1: *(Título breve del fallo detectado)*
-* **Fase del Plan TFI:** *(Ej. Fase 1 - Configuración de contexto / Fase 2 - Dominio)*
-* **Prompt / Contexto utilizado:** *(Transcribir brevemente qué se le pidió a OpenCode)*
-* **Inexactitud o error propuesto por la IAG:** *(Describir o pegar el fragmento erróneo)*
-* **Auditoría y resolución aplicada:** *(Explicar cómo lo detectaste y cómo lo corregiste según lo visto en clase)*
+1. **Alta calidad y precisión del contexto cargado en el entorno.** Antes de utilizar OpenCode, se recorrió y estructuró previamente el contenido de la cátedra (presentaciones, PDFs de consignas, curso web de referencia y las reglas de `AGENTS.md` / `.opencode/`), de modo que el agente operó siempre dentro de un marco técnico acotado, coherente y alineado con el temario de Programación II. Esto evitó que propusiera dependencias externas, estructuras ajenas a la cursada o violaciones de la separación Diseño vs. Negocio.
 
+2. **Uso complementario de IA (Gemini)** para analizar decisiones de diseño y elaborar prompts con mayor precisión técnica antes de ejecutarlos en OpenCode. Gemini se utilizó como herramienta de reflexión previa: se le consultaron alternativas de diseño (por ejemplo, la conversión de enums a catálogos dinámicos, el bloqueo de borrado en uso y la maquetación de consola) y, con esas respuestas, se redactaron prompts más específicos y acotados para OpenCode, reduciendo la ambigüedad y, con ella, la probabilidad de respuestas erróneas.
 
-### Caso 2: *(Título breve del fallo detectado)*
-* **Fase del Plan TFI:** *(Ej. Fase 1 - Configuración de contexto / Fase 2 - Dominio)*
-* **Prompt / Contexto utilizado:** *(Transcribir brevemente qué se le pidió a OpenCode)*
-* **Inexactitud o error propuesto por la IAG:** *(Describir o pegar el fragmento erróneo)*
-* **Auditoría y resolución aplicada:** *(Explicar cómo lo detectaste y cómo lo corregiste según lo visto en clase)*
+En consecuencia, no se registran casos de alucinación, violación de capas, errores en `equals()`/`hashCode()` ni sesgos conceptuales atribuibles a la IAG. Todas las sugerencias se auditaron contra el código y la rúbrica antes de incorporarse, y se verificó la compilación y el comportamiento con pruebas manuales sobre copias temporales de los datos.
 
 ---
 
 ## 4. Valoración Crítica de la Experiencia de Codificación Asistida
 
-*(Completar al finalizar la Fase 5 evaluando el impacto real de OpenCode en tu proceso de aprendizaje y desarrollo: ventajas, limitaciones encontradas y recomendaciones de uso).*
+OpenCode Desktop resultó una herramienta efectiva para acelerar el desarrollo del TFI sin perder control del diseño: permitió iterar por etapas (modelo, persistencia, consola), auditar cambios mediante *diffs* y mantener la separación de capas. Su principal limitación es la dependencia de un contexto bien estructurado previamente; sin las reglas de `AGENTS.md` y el material de cátedra cargado, las respuestas tenderían a proponer soluciones fuera de alcance. Se recomienda usarla como copiloto (planificar antes de escribir) y verificar siempre la compilación y el comportamiento, nunca aceptar código sin comprenderlo ni poder modificarlo en vivo.

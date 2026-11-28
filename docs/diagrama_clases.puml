@@ -16,23 +16,25 @@ skinparam stereotypeIBackgroundColor #B4A7E5
 skinparam stereotypeEBbackgroundColor #EB937F
 
 package modelo {
-  interface Cotizable {
-    + calcularValorComercial() : double
+  package interfaces {
+    interface Cotizable {
+      + calcularValorComercial() : double
+    }
   }
 
   abstract class Vehiculo {
     - identificador : String
-    - marca : String
+    - marca : MarcaVehiculo
     - modelo : String
     - anio : int
     - color : String
     - condicion : CondicionVehiculo
     - kilometraje : int
     - valorComercial : double
-    # Vehiculo(identificador : String, marca : String, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double)
+    # Vehiculo(identificador : String, marca : MarcaVehiculo, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double)
     + getIdentificador() : String
-    + getMarca() : String
-    + setMarca(marca : String) : void
+    + getMarca() : MarcaVehiculo
+    + setMarca(marca : MarcaVehiculo) : void
     + getModelo() : String
     + setModelo(modelo : String) : void
     + getAnio() : int
@@ -61,7 +63,7 @@ package modelo {
 
   class Auto extends Vehiculo {
     - carroceria : Carroceria
-    + Auto(identificador : String, marca : String, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, carroceria : Carroceria)
+    + Auto(identificador : String, marca : MarcaVehiculo, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, carroceria : Carroceria)
     + getCarroceria() : Carroceria
     + setCarroceria(carroceria : Carroceria) : void
     + toString() : String
@@ -70,7 +72,7 @@ package modelo {
 
   class Camioneta extends Vehiculo {
     - carroceria : Carroceria
-    + Camioneta(identificador : String, marca : String, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, carroceria : Carroceria)
+    + Camioneta(identificador : String, marca : MarcaVehiculo, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, carroceria : Carroceria)
     + getCarroceria() : Carroceria
     + setCarroceria(carroceria : Carroceria) : void
     + toString() : String
@@ -79,40 +81,63 @@ package modelo {
 
   class Motocicleta extends Vehiculo {
     - estilo : EstiloMotocicleta
-    + Motocicleta(identificador : String, marca : String, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, estilo : EstiloMotocicleta)
+    + Motocicleta(identificador : String, marca : MarcaVehiculo, modelo : String, anio : int, color : String, condicion : CondicionVehiculo, kilometraje : int, valorComercial : double, estilo : EstiloMotocicleta)
     + getEstilo() : EstiloMotocicleta
     + setEstilo(estilo : EstiloMotocicleta) : void
     + toString() : String
     + getTipoVehiculo() : TipoVehiculo
   }
 
-  enum Carroceria {
-    SEDAN
-    HATCHBACK
-    SUV
-    COUPE
-    PICKUP
-    FURGON
+  class Carroceria {
+    - nombre : String
+    + Carroceria(nombre : String)
+    + getNombre() : String
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
 
-  enum CondicionVehiculo {
-    NUEVO
-    USADO
+  package enums {
+    enum CondicionVehiculo {
+      NUEVO
+      USADO
+    }
   }
 
-  enum EstiloMotocicleta {
-    DEPORTIVA
-    CRUISER
-    SCOOTER
-    ENDURO
-    NAKED
-    TOURING
+  class EstiloMotocicleta {
+    - nombre : String
+    + EstiloMotocicleta(nombre : String)
+    + getNombre() : String
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
 
-  enum TipoVehiculo {
-    AUTO
-    CAMIONETA
-    MOTOCICLETA
+  package enums {
+    enum TipoVehiculo {
+      AUTO
+      CAMIONETA
+      MOTOCICLETA
+    }
+  }
+
+  class MarcaVehiculo {
+    - nombre : String
+    + MarcaVehiculo(nombre : String)
+    + getNombre() : String
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+}
+
+package util {
+  class FormatoTexto {
+    + {static} aMinusculas(valor : String) : String
+    + {static} capitalizarPrimera(valor : String) : String
+    + {static} capitalizarPalabras(valor : String) : String
+    + {static} aMayusculas(valor : String) : String
   }
 }
 
@@ -134,6 +159,60 @@ package excepciones {
     + VehiculoNoEncontradoException(mensaje : String)
     + VehiculoNoEncontradoException(mensaje : String, causa : Throwable)
   }
+
+  class MarcaDuplicadaException extends Exception {
+    - {static} serialVersionUID : long
+    + MarcaDuplicadaException(mensaje : String)
+    + MarcaDuplicadaException(mensaje : String, causa : Throwable)
+  }
+
+  class MarcaNoEncontradaException extends Exception {
+    - {static} serialVersionUID : long
+    + MarcaNoEncontradaException(mensaje : String)
+    + MarcaNoEncontradaException(mensaje : String, causa : Throwable)
+  }
+
+  class MarcaEnUsoException extends Exception {
+    - {static} serialVersionUID : long
+    + MarcaEnUsoException(mensaje : String)
+    + MarcaEnUsoException(mensaje : String, causa : Throwable)
+  }
+
+  class CarroceriaDuplicadaException extends Exception {
+    - {static} serialVersionUID : long
+    + CarroceriaDuplicadaException(mensaje : String)
+    + CarroceriaDuplicadaException(mensaje : String, causa : Throwable)
+  }
+
+  class CarroceriaNoEncontradaException extends Exception {
+    - {static} serialVersionUID : long
+    + CarroceriaNoEncontradaException(mensaje : String)
+    + CarroceriaNoEncontradaException(mensaje : String, causa : Throwable)
+  }
+
+  class CarroceriaEnUsoException extends Exception {
+    - {static} serialVersionUID : long
+    + CarroceriaEnUsoException(mensaje : String)
+    + CarroceriaEnUsoException(mensaje : String, causa : Throwable)
+  }
+
+  class EstiloMotocicletaDuplicadoException extends Exception {
+    - {static} serialVersionUID : long
+    + EstiloMotocicletaDuplicadoException(mensaje : String)
+    + EstiloMotocicletaDuplicadoException(mensaje : String, causa : Throwable)
+  }
+
+  class EstiloMotocicletaNoEncontradaException extends Exception {
+    - {static} serialVersionUID : long
+    + EstiloMotocicletaNoEncontradaException(mensaje : String)
+    + EstiloMotocicletaNoEncontradaException(mensaje : String, causa : Throwable)
+  }
+
+  class EstiloMotocicletaEnUsoException extends Exception {
+    - {static} serialVersionUID : long
+    + EstiloMotocicletaEnUsoException(mensaje : String)
+    + EstiloMotocicletaEnUsoException(mensaje : String, causa : Throwable)
+  }
 }
 
 package persistencia {
@@ -141,6 +220,7 @@ package persistencia {
     + guardar(entidad : T) : void
     + buscarPorId(id : ID) : T
     + listarTodos() : List<T>
+    + asegurarArchivo() : void
     + eliminar(id : ID) : void
   }
 
@@ -150,12 +230,43 @@ package persistencia {
     + RepositorioVehiculos()
     + RepositorioVehiculos(archivo : Path)
     + getArchivo() : Path
+    + asegurarArchivo() : void
     + guardar(entidad : Vehiculo) : void
     + buscarPorId(id : String) : Vehiculo
     + listarTodos() : List<Vehiculo>
     + eliminar(id : String) : void
     - leerTodos() : List<Vehiculo>
     - escribirTodos(vehiculos : List<Vehiculo>) : void
+  }
+
+  class RepositorioMarcas {
+    - archivo : Path
+    + RepositorioMarcas(archivo : Path)
+    + getArchivo() : Path
+    + asegurarArchivo() : void
+    + leerTodos() : List<MarcaVehiculo>
+    + append(marca : MarcaVehiculo) : void
+    + sobrescribir(marcas : Iterable<MarcaVehiculo>) : void
+  }
+
+  class RepositorioCarrocerias {
+    - archivo : Path
+    + RepositorioCarrocerias(archivo : Path)
+    + getArchivo() : Path
+    + asegurarArchivo() : void
+    + leerTodos() : List<Carroceria>
+    + append(carroceria : Carroceria) : void
+    + sobrescribir(carrocerias : Iterable<Carroceria>) : void
+  }
+
+  class RepositorioEstilosMotocicleta {
+    - archivo : Path
+    + RepositorioEstilosMotocicleta(archivo : Path)
+    + getArchivo() : Path
+    + asegurarArchivo() : void
+    + leerTodos() : List<EstiloMotocicleta>
+    + append(estilo : EstiloMotocicleta) : void
+    + sobrescribir(estilos : Iterable<EstiloMotocicleta>) : void
   }
 
   class VehiculoCodec {
@@ -175,12 +286,12 @@ package persistencia {
 }
 
 package servicio {
-  class ConcesionariaService {
+  class StockService {
     - repositorio : RepositorioGenerico<Vehiculo, String>
     - stock : List<Vehiculo>
     - indice : Map<String, Vehiculo>
-    + ConcesionariaService()
-    + ConcesionariaService(repositorio : RepositorioGenerico<Vehiculo, String>)
+    + StockService()
+    + StockService(repositorio : RepositorioGenerico<Vehiculo, String>)
     + cargar() : void
     + recargar() : void
     + alta(vehiculo : Vehiculo) : void
@@ -189,10 +300,52 @@ package servicio {
     + listarTodos() : List<Vehiculo>
     + modificarValorComercial(id : String, nuevoValor : double) : void
     + modificarKilometraje(id : String, nuevoKm : int) : void
-    + filtrarPorMarca(marca : String) : List<Vehiculo>
+    + filtrarPorMarca(marca : MarcaVehiculo) : List<Vehiculo>
     + filtrarPorCondicion(condicion : CondicionVehiculo) : List<Vehiculo>
     + filtrarPorTipo(tipo : TipoVehiculo) : List<Vehiculo>
     + filtrarPorRangoPrecio(minimo : double, maximo : double) : List<Vehiculo>
+    + marcaEnUso(marca : MarcaVehiculo) : boolean
+    + carroceriaEnUso(carroceria : Carroceria) : boolean
+    + estiloEnUso(estilo : EstiloMotocicleta) : boolean
+  }
+
+  class MarcaService {
+    - repositorio : RepositorioMarcas
+    - marcas : Set<MarcaVehiculo>
+    + MarcaService()
+    + MarcaService(archivo : Path)
+    + setStockService(stockService : StockService) : void
+    + cargar() : void
+    + obtenerMarcas() : Set<MarcaVehiculo>
+    + listarMarcas() : List<MarcaVehiculo>
+    + agregar(nombre : String) : MarcaVehiculo
+    + eliminar(nombre : String) : void
+  }
+
+  class CarroceriaService {
+    - repositorio : RepositorioCarrocerias
+    - carrocerias : Set<Carroceria>
+    + CarroceriaService()
+    + CarroceriaService(archivo : Path)
+    + setStockService(stockService : StockService) : void
+    + cargar() : void
+    + obtenerCarrocerias() : Set<Carroceria>
+    + listarCarrocerias() : List<Carroceria>
+    + agregar(nombre : String) : Carroceria
+    + eliminar(nombre : String) : void
+  }
+
+  class EstiloMotocicletaService {
+    - repositorio : RepositorioEstilosMotocicleta
+    - estilos : Set<EstiloMotocicleta>
+    + EstiloMotocicletaService()
+    + EstiloMotocicletaService(archivo : Path)
+    + setStockService(stockService : StockService) : void
+    + cargar() : void
+    + obtenerEstilos() : Set<EstiloMotocicleta>
+    + listarEstilos() : List<EstiloMotocicleta>
+    + agregar(nombre : String) : EstiloMotocicleta
+    + eliminar(nombre : String) : void
   }
 }
 
@@ -205,13 +358,17 @@ package diseno {
     + leerDecimal(mensaje : String) : double
     + leerEnum(mensaje : String, tipo : Class<E>) : E
     + leerOpcion(mensaje : String, minimo : int, maximo : int) : int
+    + esperarEnter(mensaje : String) : void
     - listarConstantes(tipo : Class<E>) : String
     + close() : void
   }
 
   class FormulariosVehiculo {
     - entrada : EntradaConsola
-    + FormulariosVehiculo(entrada : EntradaConsola)
+    - marcaService : MarcaService
+    - carroceriaService : CarroceriaService
+    - estiloService : EstiloMotocicletaService
+    + FormulariosVehiculo(entrada : EntradaConsola, marcaService : MarcaService, carroceriaService : CarroceriaService, estiloService : EstiloMotocicletaService)
     + solicitarAuto() : Vehiculo
     + solicitarCamioneta() : Vehiculo
     + solicitarMotocicleta() : Vehiculo
@@ -219,20 +376,26 @@ package diseno {
   }
 
   class Main {
-    - servicio : ConcesionariaService
+    - stockService : StockService
+    - marcaService : MarcaService
+    - carroceriaService : CarroceriaService
+    - estiloService : EstiloMotocicletaService
     - entrada : EntradaConsola
     - formularios : FormulariosVehiculo
-    - Main(servicio : ConcesionariaService, entrada : EntradaConsola)
+    - Main(stockService : StockService, marcaService : MarcaService, carroceriaService : CarroceriaService, estiloService : EstiloMotocicletaService, entrada : EntradaConsola)
     + {static} main(args : String[]) : void
     - ejecutar() : void
-    - mostrarMenu() : void
+    - mostrarMenuPrincipal() : void
     - procesarOpcion(opcion : int) : boolean
     - darDeAlta() : void
     - solicitarVehiculo(tipo : int) : Vehiculo
     - modificar() : void
     - consultar() : void
     - bajar() : void
-    - mostrarListado(vehiculos : List<Vehiculo>) : void
+    - gestionarMarcas() : void
+    - gestionarCarrocerias() : void
+    - gestionarEstilos() : void
+    - mostrarListado(vehiculos : List<Vehiculo>, titulo : String, mensajeVacio : String) : void
   }
 }
 
@@ -244,14 +407,35 @@ Cotizable <|.. Vehiculo
 Exception <|-- DatoVehiculoInvalidoException
 Exception <|-- VehiculoDuplicadoException
 Exception <|-- VehiculoNoEncontradoException
+Exception <|-- MarcaDuplicadaException
+Exception <|-- MarcaNoEncontradaException
+Exception <|-- MarcaEnUsoException
+Exception <|-- CarroceriaDuplicadaException
+Exception <|-- CarroceriaNoEncontradaException
+Exception <|-- CarroceriaEnUsoException
+Exception <|-- EstiloMotocicletaDuplicadoException
+Exception <|-- EstiloMotocicletaNoEncontradaException
+Exception <|-- EstiloMotocicletaEnUsoException
 RepositorioGenerico <|.. RepositorioVehiculos
 
 ' Composicion / agregacion
-ConcesionariaService *-- "1" RepositorioGenerico : repositorio
-ConcesionariaService *-- "0..*" Vehiculo : stock
-ConcesionariaService *-- "0..*" Vehiculo : indice
+StockService *-- "1" RepositorioGenerico : repositorio
+StockService *-- "0..*" Vehiculo : stock
+StockService *-- "0..*" Vehiculo : indice
+MarcaService *-- "1" RepositorioMarcas : repositorio
+MarcaService *-- "0..*" MarcaVehiculo : marcas
+CarroceriaService *-- "1" RepositorioCarrocerias : repositorio
+CarroceriaService *-- "0..*" Carroceria : carrocerias
+EstiloMotocicletaService *-- "1" RepositorioEstilosMotocicleta : repositorio
+EstiloMotocicletaService *-- "0..*" EstiloMotocicleta : estilos
 FormulariosVehiculo *-- "1" EntradaConsola : entrada
-Main *-- "1" ConcesionariaService : servicio
+FormulariosVehiculo *-- "1" MarcaService : marcaService
+FormulariosVehiculo *-- "1" CarroceriaService : carroceriaService
+FormulariosVehiculo *-- "1" EstiloMotocicletaService : estiloService
+Main *-- "1" StockService : stockService
+Main *-- "1" MarcaService : marcaService
+Main *-- "1" CarroceriaService : carroceriaService
+Main *-- "1" EstiloMotocicletaService : estiloService
 Main *-- "1" EntradaConsola : entrada
 Main *-- "1" FormulariosVehiculo : formularios
 
@@ -260,8 +444,8 @@ VehiculoCodec ..> Auto
 VehiculoCodec ..> Camioneta
 VehiculoCodec ..> Motocicleta
 RepositorioVehiculos ..> VehiculoCodec
-ConcesionariaService ..> CondicionVehiculo
-ConcesionariaService ..> TipoVehiculo
+StockService ..> CondicionVehiculo
+StockService ..> TipoVehiculo
 FormulariosVehiculo ..> Carroceria
 FormulariosVehiculo ..> EstiloMotocicleta
 FormulariosVehiculo ..> CondicionVehiculo

@@ -7,7 +7,7 @@ import negocio.excepciones.VehiculoDuplicadoException;
 import negocio.excepciones.VehiculoNoEncontradoException;
 
 /**
- * Contrato genérico de almacenamiento parametrizado por entidad e identificador.
+ * Contrato genÃƒÂ©rico de almacenamiento parametrizado por entidad e identificador.
  *
  * @param <T>  tipo de entidad gestionada
  * @param <ID> tipo de la clave de identidad
@@ -42,6 +42,13 @@ public interface RepositorioGenerico<T, ID> {
     List<T> listarTodos() throws IOException;
 
     /**
+     * Garantiza que el almacenamiento exista, creÃƒÂ¡ndolo si es necesario.
+     *
+     * @throws IOException si falla la creaciÃƒÂ³n del archivo o de su directorio
+     */
+    void asegurarArchivo() throws IOException;
+
+    /**
      * Elimina una entidad por su identificador.
      *
      * @param id identificador de la entidad a eliminar
@@ -50,3 +57,5 @@ public interface RepositorioGenerico<T, ID> {
      */
     void eliminar(ID id) throws IOException, VehiculoNoEncontradoException;
 }
+
+

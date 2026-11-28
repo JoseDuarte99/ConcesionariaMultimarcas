@@ -1,35 +1,121 @@
-# Soporte web teórico del TFI
+# Concesionaria Multimarcas
 
-Aplicación educativa de **un solo archivo** que narra cómo se construyó el TFI *Concesionaria Multimarcas* en 5 etapas progresivas, usando fragmentos literales del código Java del repositorio.
+Sistema de gestión en consola para una concesionaria multimarcas de vehículos, desarrollado en **Java 21** con arquitectura en capas y persistencia en archivos de texto. Trabajo Final Integrador (TFI) de *Programación II* — UTN FRRe.
 
-## Cómo abrirla
+![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
+![Arquitectura](https://img.shields.io/badge/Arquitectura-en%20capas-38bdf8)
+![Persistencia](https://img.shields.io/badge/Persistencia-TXT-0ea5e9)
+![TFI](https://img.shields.io/badge/TFI-Programaci%C3%B3n%20II%20%C2%B7%20UTN%20FRRe-1e3a8a)
 
-No hay dependencias, build ni instalación. Abrí `index.html` con doble clic en cualquier navegador moderno.
+## Descripción del proyecto
 
-Si preferís servirla por HTTP:
+**Concesionaria Multimarcas** es una aplicación de consola que administra el stock de vehículos nuevos (0 km) y usados (con kilometraje), distinguiendo entre automóviles, camionetas y motocicletas. Permite dar de alta, modificar, consultar, filtrar y dar de baja unidades, además de gestionar catálogos dinámicos de marcas, carrocerías y estilos de motocicleta.
 
-```bash
-cd soporte-web-teorico
-python -m http.server 8765
+El proyecto se desarrolla como Trabajo Final Integrador de la cátedra *Programación II* (Tecnicatura Universitaria en Programación, UTN FRRe) y aplica los conceptos de POO, colecciones, excepciones propias, genéricos y persistencia en archivos. No utiliza dependencias externas ni frameworks: solo APIs del JDK 21.
+
+## Características principales
+
+- **Gestión integral del stock** de vehículos (alta, modificación, consulta, baja).
+- **Catálogos dinámicos** de `Marca`, `Carroceria` y `EstiloMotocicleta`, con bloqueo de borrado cuando el valor está en uso en el stock.
+- **Persistencia automática** en archivos `.txt` (UTF-8) bajo `data/`, con creación automática si no existen.
+- **Validaciones de entrada** con reintentos sin perder el formulario (`N`/`U`, rangos, parseo con Wrappers).
+- **Manejo de excepciones propias** del dominio (checked), traducidas a mensajes claros en consola.
+- **Interfaz de consola estructurada** con menús, catálogos en hasta 5 columnas, tablas y prefijos `[OK]`/`[ERROR]`/`[AVISO]`/`[INFO]`.
+- **Arquitectura en capas** estricta: `Diseño` (presentación) vs. `Negocio` (modelo, servicio, persistencia).
+
+## Arquitectura y diseño
+
+El código se organiza en dos grandes capas:
+
+- **`diseno`** (presentación): menú, captura de datos, parseo inicial y mensajes. Es el único lugar con `Scanner`, `System.out` y `System.err`.
+- **`negocio`** (lógica): 
+  - `negocio.modelo`: entidades (`Vehiculo` abstracta, `Auto`, `Camioneta`, `Motocicleta`), enums (`CondicionVehiculo`, `TipoVehiculo`), interfaz `Cotizable`, catálogos y excepciones.
+  - `negocio.servicio`: casos de uso y reglas de negocio (`StockService`, `MarcaService`, `CarroceriaService`, `EstiloMotocicletaService`).
+  - `negocio.persistencia`: repositorios genéricos y codecs de archivos `.txt`.
+  - `negocio.util`: utilidades de formato de texto.
+
+Pilares de POO aplicados: encapsulamiento, herencia simple, clase abstracta, polimorfismo, interfaz de comportamiento, `enum`, excepciones propias, genéricos y sobrescritura de `equals`/`hashCode`/`toString`.
+
+## Estructura de carpetas
+
+```
+ConcesionariaMultimarcas/
+├── .opencode/                  # Configuración de OpenCode (skills, instrucciones, comandos)
+│   ├── instructions/
+│   ├── skills/
+│   └── commands/
+├── data/                       # Archivos de persistencia (.txt)
+│   ├── carroceria.txt          # Catálogo de carrocerías
+│   ├── estiloMotocicleta.txt   # Catálogo de estilos de motocicleta
+│   ├── marcas.txt              # Catálogo de marcas
+│   └── stock.txt               # Stock de vehículos
+├── docs/                       # Documentación y artefactos
+│   ├── bitacora_de_uso_de_iag_tfi.md
+│   ├── diagrama_clases.puml    # Diagrama UML (PlantUML)
+│   ├── diagrama_clases.png     # Diagrama UML renderizado
+│   └── manual-proyecto.html    # Manual web autocontenido (Dark Navy)
+├── material_catedra/           # Material de la cátedra (consignas, PDFs, PPTs)
+├── prompt_utilizados/          # Prompts y notas de trabajo
+├── src/                        # Código fuente Java
+│   ├── diseno/                 # Capa de presentación (consola)
+│   │   ├── EntradaConsola.java
+│   │   ├── EstiloConsola.java
+│   │   ├── FormulariosVehiculo.java
+│   │   ├── Main.java           # Punto de entrada (diseno.Main)
+│   │   └── package-info.java
+│   └── negocio/                # Capa de negocio
+│       ├── excepciones/        # Excepciones propias del dominio
+│       ├── modelo/             # Entidades, enums, interfaces
+│       │   ├── enums/
+│       │   └── interfaces/
+│       ├── persistencia/       # Repositorios y codecs de archivos
+│       ├── servicio/           # Casos de uso y reglas de negocio
+│       └── util/               # Utilidades de formato
+├── ConcesionariaMultimarcas.bat # Lanzador (Windows)
+├── ConcesionariaMultimarcas.jar # Ejecutable empaquetado
+├── AGENTS.md                   # Guía del proyecto y del agente
+├── README.md                   # Este archivo
+└── opencode.json               # Configuración de OpenCode
 ```
 
-Después entrá a `http://localhost:8765/`.
+## Requisitos previos, compilación y ejecución
 
-## Qué contiene `index.html`
+**Requisitos:** JDK 21 y una terminal.
 
-- Tema oscuro, tipografía monoespaciada para etiquetas y código.
-- **Roadmap de Construcción**: acordeón con las 5 etapas y sus lecciones en orden.
-- **Índice de Lecciones**: 17 tarjetas con resumen, archivos `.java`, peso de rúbrica y botón «Estudiar paso →».
-- **Vista de lección**: los 4 bloques (`problema`, `fundamentoTeorico`, `implementacionCodigo`, `decisionesYColoquio`), visor de código con resaltado propio, botón de copia y panel desplegable de live coding.
-- **Mapa Visual de Capas**: SVG interactivo con Diseño → Servicio → Modelo ↔ Persistencia.
-- Navegación por `hash` (`#/leccion/leccion-01`, `#/arquitectura`), sin enrutador ni librerías.
+**Compilar y ejecutar desde la raíz del proyecto:**
 
-## Origen de los datos
+```bash
+javac -d out -sourcepath src src/diseno/Main.java
+java -cp out diseno.Main
+```
 
-El objeto `datosTFI` está incrustado al principio del archivo. Es una copia del contenido que estaba en `src/data/tfiData.ts` sobre el commit base `293ba9c`. Los 51 fragmentos Java son literales; las elipsis (`...`) marcan saltos de JavaDoc.
+**Ejecutar el JAR empaquetado (Windows):**
 
-Si cambiara el código Java del TFI, actualizá el objeto `datosTFI` dentro de este mismo HTML.
+```bat
+ConcesionariaMultimarcas.bat
+```
 
-## Límites
+o directamente:
 
-Este archivo es material de apoyo: **no modifica ni mueve ningún `.java`** del repositorio. Las ponderaciones son las de la rúbrica oficial y **no se suman entre lecciones**: varias lecciones cubren el mismo criterio.
+```bash
+java -jar ConcesionariaMultimarcas.jar
+```
+
+En el primer inicio se crean automáticamente los archivos de persistencia en `data/` si no existen (`marcas.txt` con valores por defecto; `carroceria.txt`, `estiloMotocicleta.txt` y `stock.txt` vacíos). Para una experiencia completa, conviene conservar la carpeta `data/` con sus `.txt`.
+
+> Nota: el `.jar` del repositorio puede estar desactualizado respecto al código fuente. Recompilá antes de distribuir.
+
+## Documentación complementaria
+
+| Artefacto | Ruta |
+|---|---|
+| Manual web (HTML autocontenido) | `docs/manual-proyecto.html` |
+| Diagrama de clases UML (PlantUML) | `docs/diagrama_clases.puml` |
+| Diagrama de clases UML (imagen) | `docs/diagrama_clases.png` |
+| Bitácora de uso de IAG | `docs/bitacora_de_uso_de_iag_tfi.md` |
+| Prompts de referencia | `prompt_utilizados/` |
+
+## Autores
+
+- [@antonelladluque](https://github.com/antonelladluque)
+- [@joseduarte99](https://github.com/joseduarte99)

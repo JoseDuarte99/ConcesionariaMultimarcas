@@ -1,12 +1,14 @@
 package negocio.modelo;
 
 import negocio.excepciones.DatoVehiculoInvalidoException;
+import negocio.modelo.enums.CondicionVehiculo;
+import negocio.modelo.enums.TipoVehiculo;
 
 /**
  * Motocicleta.
  *
  * <p>Hereda los atributos comunes de {@link Vehiculo} y agrega el estilo de
- * motocicleta, que es propio de esta categoría.</p>
+ * motocicleta, que es propio de esta categorÃƒÂ­a.</p>
  */
 public class Motocicleta extends Vehiculo {
 
@@ -15,18 +17,18 @@ public class Motocicleta extends Vehiculo {
     /**
      * Construye una motocicleta con todos sus atributos.
      *
-     * @param identificador   clave de identidad única (patente o código interno)
+     * @param identificador   clave de identidad ÃƒÂºnica (patente o cÃƒÂ³digo interno)
      * @param marca           marca comercial
      * @param modelo          modelo comercial
-     * @param anio            año de fabricación
+     * @param anio            aÃƒÂ±o de fabricaciÃƒÂ³n
      * @param color           color de la unidad
-     * @param condicion       condición comercial (nuevo/usado)
-     * @param kilometraje     kilómetros recorridos
+     * @param condicion       condiciÃƒÂ³n comercial (nuevo/usado)
+     * @param kilometraje     kilÃƒÂ³metros recorridos
      * @param valorComercial  valor comercial estimado
      * @param estilo          estilo de la motocicleta
-     * @throws DatoVehiculoInvalidoException si algún dato común o el estilo son inválidos
+     * @throws DatoVehiculoInvalidoException si algÃƒÂºn dato comÃƒÂºn o el estilo son invÃƒÂ¡lidos
      */
-    public Motocicleta(String identificador, String marca, String modelo, int anio,
+    public Motocicleta(String identificador, MarcaVehiculo marca, String modelo, int anio,
                        String color, CondicionVehiculo condicion, int kilometraje,
                        double valorComercial, EstiloMotocicleta estilo)
             throws DatoVehiculoInvalidoException {
@@ -56,9 +58,9 @@ public class Motocicleta extends Vehiculo {
     }
 
     /**
-     * Devuelve la ficha técnica completa de la motocicleta.
+     * Devuelve la ficha tÃƒÂ©cnica completa de la motocicleta.
      *
-     * @return representación legible de la motocicleta
+     * @return representaciÃƒÂ³n legible de la motocicleta
      */
     @Override
     public String toString() {
@@ -67,7 +69,7 @@ public class Motocicleta extends Vehiculo {
     }
 
     /**
-     * Devuelve el tipo de vehículo correspondiente a esta subclase.
+     * Devuelve el tipo de vehÃƒÂ­culo correspondiente a esta subclase.
      *
      * @return {@link TipoVehiculo#MOTOCICLETA}
      */
@@ -76,3 +78,5 @@ public class Motocicleta extends Vehiculo {
         return TipoVehiculo.MOTOCICLETA;
     }
 }
+
+

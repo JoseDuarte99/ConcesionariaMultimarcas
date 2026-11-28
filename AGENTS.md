@@ -89,6 +89,8 @@ Respetá este orden. Cada etapa se cierra con compilación y explicación del es
 - Traducción de excepciones de negocio a mensajes claros.
 - Único lugar donde se permite `Scanner`, `System.out` y `System.err`.
 - Sin reglas de negocio ni SQL/rutas de archivos hardcodeadas en la vista.
+- Toda salida y maquetación por consola sigue el skill `.opencode/skills/maquetacion-consola/SKILL.md`: ASCII, ancho fijo, prefijos `[OK]`/`[ERROR]`/`[AVISO]`/`[INFO]` y condición pedida estrictamente como `N`/`U`.
+- No se crea una clase nueva de UI (por ejemplo `ConsolaUI`): la maquetación se resuelve con `EstiloConsola`, `EntradaConsola` y métodos privados de cada pantalla.
 
 ---
 
@@ -179,6 +181,7 @@ Reglas de dependencia:
 - `toString()` legible para diagnóstico; no usarlo como formato de persistencia ni incluir datos sensibles.
 - JavaDoc en español con `@param`, `@return` y `@throws` cuando aplique. Comentá decisiones e invariantes, no cada línea.
 - Mensajes de error claros, sin datos técnicos internos innecesarios en la capa Diseño.
+- **Salida por consola:** toda pantalla, menú, formulario, tabla y mensaje respeta `.opencode/skills/maquetacion-consola/SKILL.md` (ASCII, ancho fijo de 70, prefijos `[OK]`/`[ERROR]`/`[AVISO]`/`[INFO]`, condición `N`/`U`, catálogos en hasta 5 columnas y confirmaciones `[S/N]`). Es obligatorio para cualquier cambio en `diseno` y **no se crea una clase nueva de UI**: se reutilizan las clases existentes.
 
 ---
 
@@ -200,6 +203,8 @@ Antes de dar una tarea por cerrada:
 - [ ] Compila con JDK 21 sin dependencias externas.
 - [ ] Respeta la separación `diseno` / `negocio.modelo` / `negocio.servicio` / `negocio.persistencia`.
 - [ ] No hay `Scanner` ni `System.out`/`System.err` en Negocio.
+- [ ] La salida por consola respeta `.opencode/skills/maquetacion-consola/SKILL.md` (ASCII, ancho fijo, prefijos, condición `N`/`U`, catálogos y tablas).
+- [ ] No se creó una clase nueva de UI; se reutilizaron `EstiloConsola`, `EntradaConsola` y los métodos privados de cada pantalla.
 - [ ] Constructores y setters validan invariantes; los estados inválidos lanzan excepción.
 - [ ] `equals`/`hashCode`/`toString` son coherentes donde se sobrescriben.
 - [ ] Colecciones y contratos están tipados; no hay raw types.
@@ -248,4 +253,5 @@ Para una revisión de código:
 - `bitacora_de_uso_de_iag_tfi.md` — registro crítico del uso de IAG.
 - `.github/instructions/java-tfi.instructions.md` — reglas de estilo para archivos `.java`.
 - `.opencode/instructions/reglas-java.md` — reglas activas de OpenCode.
+- `.opencode/skills/maquetacion-consola/SKILL.md` — estándar obligatorio de maquetación y salida por consola (ASCII, menús, formularios, tablas y feedback).
 - `.opencode/commands/simular-coloquio.md` y `.opencode/commands/auditar-rubrica.md` — comandos de defensa y auditoría.

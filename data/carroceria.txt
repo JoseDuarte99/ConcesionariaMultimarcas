@@ -1,0 +1,5 @@
+sedan
+hatchback
+suv
+coupe
+pickup

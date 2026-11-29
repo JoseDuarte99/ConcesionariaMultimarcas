@@ -53,6 +53,7 @@ ConcesionariaMultimarcas/
 │   ├── bitacora_de_uso_de_iag_tfi.md
 │   ├── diagrama_clases.puml    # Diagrama UML (PlantUML)
 │   ├── diagrama_clases.png     # Diagrama UML renderizado
+│   ├── javadoc/                # Documentación API generada (excluida en Git, incluida en el .zip)
 │   └── manual-proyecto.html    # Manual web autocontenido (Dark Navy)
 ├── material_catedra/           # Material de la cátedra (consignas, PDFs, PPTs)
 ├── prompt_utilizados/          # Prompts y notas de trabajo
@@ -114,6 +115,20 @@ En el primer inicio se crean automáticamente los archivos de persistencia en `d
 | Diagrama de clases UML (imagen) | `docs/diagrama_clases.png` |
 | Bitácora de uso de IAG | `docs/bitacora_de_uso_de_iag_tfi.md` |
 | Prompts de referencia | `prompt_utilizados/` |
+| Documentación Javadoc (API) | `docs/javadoc/index.html` |
+
+## Documentación Javadoc y modalidades de entrega
+
+La documentación de la API se genera con Javadoc en UTF-8 a partir del código fuente. Se contemplan dos modalidades de entrega:
+
+- **En el paquete `.zip` de entrega:** la documentación Javadoc ya viene pregenerada y lista para visualizar localmente, abriendo `docs/javadoc/index.html` en cualquier navegador.
+- **En el repositorio de GitHub:** la carpeta `docs/javadoc/` está excluida mediante `.gitignore` para mantener limpio el control de versiones. Tras clonar el proyecto, generála localmente con:
+
+```bash
+javadoc -d docs/javadoc -sourcepath src -doctitle "Concesionaria Multimarcas — Documentación API" -windowtitle "Concesionaria Multimarcas (TFI)" -encoding UTF-8 -charset UTF-8 -docencoding UTF-8 -subpackages diseno:negocio
+```
+
+El comando crea `docs/javadoc/index.html`, que puede abrirse en cualquier navegador.
 
 ## Autores
 

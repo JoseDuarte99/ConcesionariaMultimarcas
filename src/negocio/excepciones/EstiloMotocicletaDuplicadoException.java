@@ -1,7 +1,7 @@
 package negocio.excepciones;
 
 /**
- * Se lanza cuando se intenta registrar un estilo de motocicleta que ya existe en el catÃƒÂ¡logo.
+ * Se lanza cuando se intenta registrar un estilo de motocicleta que ya existe en el catálogo.
  */
 public class EstiloMotocicletaDuplicadoException extends Exception {
     private static final long serialVersionUID = 1L;

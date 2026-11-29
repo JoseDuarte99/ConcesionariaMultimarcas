@@ -5,10 +5,10 @@ import negocio.modelo.enums.CondicionVehiculo;
 import negocio.modelo.enums.TipoVehiculo;
 
 /**
- * Camioneta (utilitario o vehÃƒÂ­culo de carga liviana).
+ * Camioneta (utilitario o vehículo de carga liviana).
  *
  * <p>Hereda los atributos comunes de {@link Vehiculo} y agrega el tipo de
- * carrocerÃƒÂ­a, compartido con {@link Auto}.</p>
+ * carrocería, compartido con {@link Auto}.</p>
  */
 public class Camioneta extends Vehiculo {
 
@@ -17,16 +17,16 @@ public class Camioneta extends Vehiculo {
     /**
      * Construye una camioneta con todos sus atributos.
      *
-     * @param identificador   clave de identidad ÃƒÂºnica (patente o cÃƒÂ³digo interno)
+     * @param identificador   clave de identidad única (patente o código interno)
      * @param marca           marca comercial
      * @param modelo          modelo comercial
-     * @param anio            aÃƒÂ±o de fabricaciÃƒÂ³n
+     * @param anio            año de fabricación
      * @param color           color de la unidad
-     * @param condicion       condiciÃƒÂ³n comercial (nuevo/usado)
-     * @param kilometraje     kilÃƒÂ³metros recorridos
+     * @param condicion       condición comercial (nuevo/usado)
+     * @param kilometraje     kilómetros recorridos
      * @param valorComercial  valor comercial estimado
-     * @param carroceria      tipo de carrocerÃƒÂ­a de la camioneta
-     * @throws DatoVehiculoInvalidoException si algÃƒÂºn dato comÃƒÂºn o la carrocerÃƒÂ­a son invÃƒÂ¡lidos
+     * @param carroceria      tipo de carrocería de la camioneta
+     * @throws DatoVehiculoInvalidoException si algún dato común o la carrocería son inválidos
      */
     public Camioneta(String identificador, MarcaVehiculo marca, String modelo, int anio,
                      String color, CondicionVehiculo condicion, int kilometraje,
@@ -38,19 +38,19 @@ public class Camioneta extends Vehiculo {
     }
 
     /**
-     * Devuelve el tipo de carrocerÃƒÂ­a.
+     * Devuelve el tipo de carrocería.
      *
-     * @return carrocerÃƒÂ­a
+     * @return carrocería
      */
     public Carroceria getCarroceria() {
         return carroceria;
     }
 
     /**
-     * Asigna el tipo de carrocerÃƒÂ­a.
+     * Asigna el tipo de carrocería.
      *
-     * @param carroceria nueva carrocerÃƒÂ­a
-     * @throws DatoVehiculoInvalidoException si la carrocerÃƒÂ­a es nula
+     * @param carroceria nueva carrocería
+     * @throws DatoVehiculoInvalidoException si la carrocería es nula
      */
     public void setCarroceria(Carroceria carroceria) throws DatoVehiculoInvalidoException {
         validarNoNulo(carroceria, "carroceria");
@@ -58,9 +58,9 @@ public class Camioneta extends Vehiculo {
     }
 
     /**
-     * Devuelve la ficha tÃƒÂ©cnica completa de la camioneta.
+     * Devuelve la ficha técnica completa de la camioneta.
      *
-     * @return representaciÃƒÂ³n legible de la camioneta
+     * @return representación legible de la camioneta
      */
     @Override
     public String toString() {
@@ -69,7 +69,7 @@ public class Camioneta extends Vehiculo {
     }
 
     /**
-     * Devuelve el tipo de vehÃƒÂ­culo correspondiente a esta subclase.
+     * Devuelve el tipo de vehículo correspondiente a esta subclase.
      *
      * @return {@link TipoVehiculo#CAMIONETA}
      */

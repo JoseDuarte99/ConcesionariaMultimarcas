@@ -16,10 +16,10 @@ import negocio.modelo.EstiloMotocicleta;
 import negocio.persistencia.RepositorioEstilosMotocicleta;
 
 /**
- * Gestiona el catÃƒÂ¡logo de estilos de motocicleta en memoria y en disco.
+ * Gestiona el catálogo de estilos de motocicleta en memoria y en disco.
  *
  * <p>Mantiene un {@link LinkedHashSet} en memoria para evitar duplicados y
- * conservar el orden de inserciÃƒÂ³n. La persistencia se delega en
+ * conservar el orden de inserción. La persistencia se delega en
  * {@link RepositorioEstilosMotocicleta}. No lee ni escribe por consola.</p>
  */
 public class EstiloMotocicletaService {
@@ -27,7 +27,7 @@ public class EstiloMotocicletaService {
     /** Repositorio de persistencia de los estilos. */
     private final RepositorioEstilosMotocicleta repositorio;
 
-    /** CatÃƒÂ¡logo en memoria, sin duplicados y con orden de inserciÃƒÂ³n. */
+    /** Catálogo en memoria, sin duplicados y con orden de inserción. */
     private final Set<EstiloMotocicleta> estilos;
 
     /** Servicio de stock, usado para bloquear el borrado de estilos en uso. */
@@ -52,7 +52,7 @@ public class EstiloMotocicletaService {
 
     /**
      * Inyecta el servicio de stock, usado para bloquear el borrado de estilos
-     * que todavÃƒÂ­a estÃƒÂ¡n en uso.
+     * que todavía están en uso.
      *
      * @param stockService servicio de stock; puede ser nulo para desactivar el bloqueo
      */
@@ -61,9 +61,9 @@ public class EstiloMotocicletaService {
     }
 
     /**
-     * Carga los estilos desde el archivo a memoria, recreando el catÃƒÂ¡logo.
+     * Carga los estilos desde el archivo a memoria, recreando el catálogo.
      *
-     * @throws IOException si falla la lectura o la creaciÃƒÂ³n del archivo
+     * @throws IOException si falla la lectura o la creación del archivo
      */
     public void cargar() throws IOException {
         repositorio.asegurarArchivo();
@@ -74,7 +74,7 @@ public class EstiloMotocicletaService {
     }
 
     /**
-     * Devuelve una vista no modificable del catÃƒÂ¡logo en memoria.
+     * Devuelve una vista no modificable del catálogo en memoria.
      *
      * @return conjunto inmodificable de estilos
      */
@@ -83,20 +83,20 @@ public class EstiloMotocicletaService {
     }
 
     /**
-     * Devuelve una copia del catÃƒÂ¡logo como lista, ÃƒÂºtil para menÃƒÂºs numerados.
+     * Devuelve una copia del catálogo como lista, útil para menús numerados.
      *
-     * @return lista nueva con los estilos en orden de inserciÃƒÂ³n
+     * @return lista nueva con los estilos en orden de inserción
      */
     public List<EstiloMotocicleta> listarEstilos() {
         return new ArrayList<>(estilos);
     }
 
     /**
-     * Agrega un nuevo estilo al catÃƒÂ¡logo y lo persiste.
+     * Agrega un nuevo estilo al catálogo y lo persiste.
      *
      * @param nombre nombre del estilo a agregar
      * @return el estilo creado
-     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacío
      * @throws EstiloMotocicletaDuplicadoException si el estilo ya existe
      * @throws IOException                  si falla la persistencia
      */
@@ -116,11 +116,11 @@ public class EstiloMotocicletaService {
     }
 
     /**
-     * Elimina un estilo existente del catÃƒÂ¡logo y reescribe el archivo.
+     * Elimina un estilo existente del catálogo y reescribe el archivo.
      *
      * @param nombre nombre del estilo a eliminar
      * @throws EstiloMotocicletaNoEncontradaException si el estilo no existe
-     * @throws EstiloMotocicletaEnUsoException       si el estilo estÃƒÂ¡ en uso en el stock
+     * @throws EstiloMotocicletaEnUsoException       si el estilo está en uso en el stock
      * @throws IOException                          si falla la persistencia
      */
     public void eliminar(String nombre)

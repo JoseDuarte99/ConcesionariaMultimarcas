@@ -35,44 +35,44 @@ import negocio.servicio.MarcaService;
 import negocio.servicio.StockService;
 
 /**
- * Punto de entrada de la aplicaciÃƒÂ³n de consola.
+ * Punto de entrada de la aplicación de consola.
  *
- * <p>Expone un menÃƒÂº con las operaciones: dar de alta un vehÃƒÂ­culo, modificarlo,
- * consultar/listar el stock con filtros y dar de baja, ademÃƒÂ¡s de gestionar el
- * catÃƒÂ¡logo de marcas, hasta que el usuario elige salir. Toda decisiÃƒÂ³n de
+ * <p>Expone un menú con las operaciones: dar de alta un vehículo, modificarlo,
+ * consultar/listar el stock con filtros y dar de baja, además de gestionar el
+ * catálogo de marcas, hasta que el usuario elige salir. Toda decisión de
  * negocio se delega en {@link StockService} y {@link MarcaService};
  * esta clase solo compone pantallas, traduce excepciones a mensajes y mantiene
- * la navegaciÃƒÂ³n continua.</p>
+ * la navegación continua.</p>
  */
 public final class Main {
 
-    /** Salto de lÃƒÂ­nea dependiente de la plataforma. */
+    /** Salto de línea dependiente de la plataforma. */
     private static final String LS = System.lineSeparator();
 
     /** Servicio que coordina el stock y la persistencia. */
     private final StockService stockService;
 
-    /** Servicio que gestiona el catÃƒÂ¡logo de marcas. */
+    /** Servicio que gestiona el catálogo de marcas. */
     private final MarcaService marcaService;
 
-    /** Servicio que gestiona el catÃƒÂ¡logo de carrocerÃƒÂ­as. */
+    /** Servicio que gestiona el catálogo de carrocerías. */
     private final CarroceriaService carroceriaService;
 
-    /** Servicio que gestiona el catÃƒÂ¡logo de estilos de motocicleta. */
+    /** Servicio que gestiona el catálogo de estilos de motocicleta. */
     private final EstiloMotocicletaService estiloService;
 
-    /** Entrada de consola compartida por el menÃƒÂº y los formularios. */
+    /** Entrada de consola compartida por el menú y los formularios. */
     private final EntradaConsola entrada;
 
-    /** Formularios de alta de los tres tipos de vehÃƒÂ­culo. */
+    /** Formularios de alta de los tres tipos de vehículo. */
     private final FormulariosVehiculo formularios;
 
     /**
-     * Crea la aplicaciÃƒÂ³n con sus dependencias ya construidas.
+     * Crea la aplicación con sus dependencias ya construidas.
      *
      * @param stockService       servicio de stock
      * @param marcaService       servicio de marcas
-     * @param carroceriaService  servicio de carrocerÃƒÂ­as
+     * @param carroceriaService  servicio de carrocerías
      * @param estiloService      servicio de estilos
      * @param entrada            lector de consola
      */
@@ -88,9 +88,9 @@ public final class Main {
     }
 
     /**
-     * Inicia la aplicaciÃƒÂ³n y cierra el lector al finalizar.
+     * Inicia la aplicación y cierra el lector al finalizar.
      *
-     * @param args argumentos de lÃƒÂ­nea de comandos; no se utilizan
+     * @param args argumentos de línea de comandos; no se utilizan
      */
     public static void main(String[] args) {
         try (EntradaConsola entrada = new EntradaConsola()) {
@@ -103,7 +103,7 @@ public final class Main {
             estiloService.setStockService(stockService);
             new Main(stockService, marcaService, carroceriaService, estiloService, entrada).ejecutar();
         } catch (NoSuchElementException causa) {
-            // El aviso de fin de entrada ya se mostrÃƒÂ³ en EntradaConsola.
+            // El aviso de fin de entrada ya se mostró en EntradaConsola.
         } catch (RuntimeException causa) {
             System.out.println();
             System.out.println(EstiloConsola.ERROR
@@ -112,12 +112,12 @@ public final class Main {
     }
 
     /**
-     * Muestra el encabezado, carga los datos y atiende el menÃƒÂº hasta que el
+     * Muestra el encabezado, carga los datos y atiende el menú hasta que el
      * usuario elige salir.
      *
      * <p>El encabezado se imprime antes de leer los archivos para que la
      * consola muestre actividad de inmediato. El estado inicial solo se muestra
-     * cuando la lectura terminÃƒÂ³ bien; si falla, se informa el error y se pide
+     * cuando la lectura terminó bien; si falla, se informa el error y se pide
      * un Enter de cierre en lugar del Enter de ingreso.</p>
      */
     private void ejecutar() {
@@ -151,7 +151,7 @@ public final class Main {
     }
 
     /**
-     * Imprime el marco y el tÃƒÂ­tulo de la bienvenida, sin datos del stock.
+     * Imprime el marco y el título de la bienvenida, sin datos del stock.
      */
     private void mostrarEncabezadoBienvenida() {
         StringBuilder sb = new StringBuilder();
@@ -163,7 +163,7 @@ public final class Main {
     }
 
     /**
-     * Carga el catÃƒÂ¡logo de marcas y el stock.
+     * Carga el catálogo de marcas y el stock.
      *
      * <p>Si alguna lectura falla, informa el error dentro de la pantalla de
      * bienvenida, cierra el marco y espera un Enter de cierre para que el
@@ -207,7 +207,7 @@ public final class Main {
      * Cierra la pantalla de bienvenida con un error de lectura y espera un
      * Enter de cierre.
      *
-     * @param mensaje descripciÃƒÂ³n accionable del archivo que no se pudo leer
+     * @param mensaje descripción accionable del archivo que no se pudo leer
      */
     private void informarErrorDeCarga(String mensaje) {
         System.out.println(EstiloConsola.ERROR + mensaje + " Revise el archivo de datos.");
@@ -243,7 +243,7 @@ public final class Main {
     }
 
     /**
-     * Muestra el menÃƒÂº principal.
+     * Muestra el menú principal.
      */
     private void mostrarMenuPrincipal() {
         StringBuilder sb = new StringBuilder();
@@ -261,10 +261,10 @@ public final class Main {
     }
 
     /**
-     * Ejecuta la opciÃƒÂ³n seleccionada del menÃƒÂº principal.
+     * Ejecuta la opción seleccionada del menú principal.
      *
-     * @param opcion opciÃƒÂ³n vÃƒÂ¡lida del menÃƒÂº
-     * @return {@code true} para seguir en el menÃƒÂº, {@code false} para salir
+     * @param opcion opción válida del menú
+     * @return {@code true} para seguir en el menú, {@code false} para salir
      */
     private boolean procesarOpcion(int opcion) {
         switch (opcion) {
@@ -297,8 +297,8 @@ public final class Main {
     }
 
     /**
-     * Solicita el tipo de vehÃƒÂ­culo, completa el formulario correspondiente y
-     * da de alta la unidad a travÃƒÂ©s del servicio.
+     * Solicita el tipo de vehículo, completa el formulario correspondiente y
+     * da de alta la unidad a través del servicio.
      */
     private void darDeAlta() {
         mostrarTitulo("ALTA DE VEHICULO");
@@ -343,9 +343,9 @@ public final class Main {
     /**
      * Delega la captura al formulario del tipo elegido.
      *
-     * @param tipo opciÃƒÂ³n de tipo: 1 auto, 2 camioneta, 3 motocicleta
-     * @return vehÃƒÂ­culo construido
-     * @throws DatoVehiculoInvalidoException si una entrada es invÃƒÂ¡lida
+     * @param tipo opción de tipo: 1 auto, 2 camioneta, 3 motocicleta
+     * @return vehículo construido
+     * @throws DatoVehiculoInvalidoException si una entrada es inválida
      */
     private Vehiculo solicitarVehiculo(int tipo) throws DatoVehiculoInvalidoException {
         switch (tipo) {
@@ -361,8 +361,8 @@ public final class Main {
     }
 
     /**
-     * Busca un vehÃƒÂ­culo por identificador y modifica uno de sus campos
-     * editables mediante los mÃƒÂ©todos existentes del servicio.
+     * Busca un vehículo por identificador y modifica uno de sus campos
+     * editables mediante los métodos existentes del servicio.
      */
     private void modificar() {
         mostrarTitulo("MODIFICAR VEHICULO");
@@ -407,7 +407,7 @@ public final class Main {
     }
 
     /**
-     * SubmenÃƒÂº de consultas y listados del stock.
+     * Submenú de consultas y listados del stock.
      */
     private void consultar() {
         boolean volver = false;
@@ -444,7 +444,7 @@ public final class Main {
     }
 
     /**
-     * Muestra el submenÃƒÂº de consultas.
+     * Muestra el submenú de consultas.
      */
     private void mostrarMenuConsultas() {
         StringBuilder sb = new StringBuilder();
@@ -461,7 +461,7 @@ public final class Main {
     }
 
     /**
-     * Pide una marca del catÃƒÂ¡logo y muestra el stock filtrado.
+     * Pide una marca del catálogo y muestra el stock filtrado.
      */
     private void filtrarPorMarca() {
         List<MarcaVehiculo> marcas = marcaService.listarMarcas();
@@ -484,7 +484,7 @@ public final class Main {
     }
 
     /**
-     * Pide la condiciÃƒÂ³n {@code N}/{@code U} y muestra el stock filtrado.
+     * Pide la condición {@code N}/{@code U} y muestra el stock filtrado.
      */
     private void filtrarPorCondicion() {
         CondicionVehiculo condicion = entrada.pedirCondicion();
@@ -496,7 +496,7 @@ public final class Main {
     }
 
     /**
-     * Pide un tipo del catÃƒÂ¡logo y muestra el stock filtrado.
+     * Pide un tipo del catálogo y muestra el stock filtrado.
      */
     private void filtrarPorTipo() {
         TipoVehiculo[] valores = TipoVehiculo.values();
@@ -537,7 +537,7 @@ public final class Main {
     }
 
     /**
-     * Busca un vehÃƒÂ­culo por su patente/identificador y muestra su ficha tÃƒÂ©cnica.
+     * Busca un vehículo por su patente/identificador y muestra su ficha técnica.
      */
     private void buscarPorPatente() {
         mostrarTitulo("BUSCAR VEHICULO POR PATENTE");
@@ -556,7 +556,7 @@ public final class Main {
     }
 
     /**
-     * Da de baja un vehÃƒÂ­culo por identificador, con confirmaciÃƒÂ³n previa.
+     * Da de baja un vehículo por identificador, con confirmación previa.
      */
     private void bajar() {
         mostrarTitulo("BAJA DE VEHICULO");
@@ -586,7 +586,7 @@ public final class Main {
     }
 
     /**
-     * SubmenÃƒÂº de gestiÃƒÂ³n del catÃƒÂ¡logo de marcas.
+     * Submenú de gestión del catálogo de marcas.
      */
     private void gestionarMarcas() {
         boolean volver = false;
@@ -613,7 +613,7 @@ public final class Main {
     }
 
     /**
-     * Muestra el submenÃƒÂº de marcas.
+     * Muestra el submenú de marcas.
      */
     private void mostrarMenuMarcas() {
         StringBuilder sb = new StringBuilder();
@@ -627,7 +627,7 @@ public final class Main {
     }
 
     /**
-     * Lista el catÃƒÂ¡logo de marcas en formato de catÃƒÂ¡logo numerado.
+     * Lista el catálogo de marcas en formato de catálogo numerado.
      */
     private void listarMarcas() {
         List<MarcaVehiculo> marcas = marcaService.listarMarcas();
@@ -645,7 +645,7 @@ public final class Main {
     }
 
     /**
-     * Pide el nombre de una marca y la agrega al catÃƒÂ¡logo.
+     * Pide el nombre de una marca y la agrega al catálogo.
      */
     private void agregarMarca() {
         mostrarTitulo("AGREGAR MARCA");
@@ -666,7 +666,7 @@ public final class Main {
     }
 
     /**
-     * Pide una marca del catÃƒÂ¡logo, confirma y la elimina.
+     * Pide una marca del catálogo, confirma y la elimina.
      */
     private void eliminarMarca() {
         List<MarcaVehiculo> marcas = marcaService.listarMarcas();
@@ -945,18 +945,18 @@ public final class Main {
     }
 
     /**
-     * Imprime un encabezado de pantalla con el tÃƒÂ­tulo centrado.
+     * Imprime un encabezado de pantalla con el título centrado.
      *
-     * @param texto tÃƒÂ­tulo de la pantalla
+     * @param texto título de la pantalla
      */
     private void mostrarTitulo(String texto) {
         System.out.println(EstiloConsola.titulo(texto));
     }
 
     /**
-     * Muestra la ficha resumida de un vehÃƒÂ­culo.
+     * Muestra la ficha resumida de un vehículo.
      *
-     * @param vehiculo vehÃƒÂ­culo a mostrar
+     * @param vehiculo vehículo a mostrar
      */
     private void mostrarDetalleVehiculo(Vehiculo vehiculo) {
         System.out.println(EstiloConsola.campo("ID",
@@ -989,11 +989,11 @@ public final class Main {
     }
 
     /**
-     * Imprime una tabla de vehÃƒÂ­culos ordenada por identificador, con total y
+     * Imprime una tabla de vehículos ordenada por identificador, con total y
      * pausa de lectura.
      *
      * @param vehiculos    lista a mostrar
-     * @param titulo       tÃƒÂ­tulo de la pantalla
+     * @param titulo       título de la pantalla
      * @param mensajeVacio mensaje para el estado sin resultados
      */
     private void mostrarListado(List<Vehiculo> vehiculos, String titulo, String mensajeVacio) {
@@ -1032,9 +1032,9 @@ public final class Main {
     }
 
     /**
-     * Arma la cabecera fija de la tabla de vehÃƒÂ­culos.
+     * Arma la cabecera fija de la tabla de vehículos.
      *
-     * @return cabecera alineada al ancho estÃƒÂ¡ndar
+     * @return cabecera alineada al ancho estándar
      */
     private String cabeceraTabla() {
         return EstiloConsola.texto("ID", 12) + " - "
@@ -1048,10 +1048,10 @@ public final class Main {
     }
 
     /**
-     * Arma una fila de la tabla de vehÃƒÂ­culos.
+     * Arma una fila de la tabla de vehículos.
      *
-     * @param vehiculo vehÃƒÂ­culo a mostrar
-     * @return fila alineada al ancho estÃƒÂ¡ndar
+     * @param vehiculo vehículo a mostrar
+     * @return fila alineada al ancho estándar
      */
     private String filaTabla(Vehiculo vehiculo) {
         String extra = "";
@@ -1077,9 +1077,9 @@ public final class Main {
     }
 
     /**
-     * Convierte las marcas a nombres visibles para un catÃƒÂ¡logo.
+     * Convierte las marcas a nombres visibles para un catálogo.
      *
-     * @param marcas marcas del catÃƒÂ¡logo
+     * @param marcas marcas del catálogo
      * @return lista de nombres capitalizados
      */
     private List<String> nombresDeMarcas(List<MarcaVehiculo> marcas) {

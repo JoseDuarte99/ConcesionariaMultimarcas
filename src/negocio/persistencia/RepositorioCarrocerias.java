@@ -14,21 +14,21 @@ import negocio.excepciones.DatoVehiculoInvalidoException;
 import negocio.modelo.Carroceria;
 
 /**
- * Repositorio de carrocerÃƒÂ­as persistido en un archivo de texto.
+ * Repositorio de carrocerías persistido en un archivo de texto.
  *
- * <p>Cada lÃƒÂ­nea del archivo contiene el nombre de una carrocerÃƒÂ­a. Los recursos se
+ * <p>Cada línea del archivo contiene el nombre de una carrocería. Los recursos se
  * cierran con try-with-resources; los errores de E/S se informan con
  * {@link IOException} y no se imprime por consola.</p>
  *
- * <p>El archivo se crea automÃƒÂ¡ticamente si no existe, de modo que la carga
+ * <p>El archivo se crea automáticamente si no existe, de modo que la carga
  * inicial nunca falle por ausencia del archivo.</p>
  */
 public class RepositorioCarrocerias {
 
-    /** Archivo donde se guardan las carrocerÃƒÂ­as. */
+    /** Archivo donde se guardan las carrocerías. */
     private final Path archivo;
 
-    /** CarrocerÃƒÂ­as que se cargan por defecto si el archivo no existe. */
+    /** Carrocerías que se cargan por defecto si el archivo no existe. */
     private static final String[] CARROCERIAS_POR_DEFECTO = {
             "sedan", "hatchback", "suv", "coupe", "pickup", "furgon"
     };
@@ -43,19 +43,19 @@ public class RepositorioCarrocerias {
     }
 
     /**
-     * Devuelve la ruta configurada, ÃƒÂºtil para diagnÃƒÂ³stico.
+     * Devuelve la ruta configurada, útil para diagnóstico.
      *
-     * @return ruta del archivo de carrocerÃƒÂ­as
+     * @return ruta del archivo de carrocerías
      */
     public Path getArchivo() {
         return archivo;
     }
 
     /**
-     * Garantiza que el archivo y su directorio existan, creÃƒÂ¡ndolos si es
+     * Garantiza que el archivo y su directorio existan, creándolos si es
      * necesario.
      *
-     * @throws IOException si falla la creaciÃƒÂ³n
+     * @throws IOException si falla la creación
      */
     public void asegurarArchivo() throws IOException {
         Path carpeta = archivo.getParent();
@@ -74,10 +74,10 @@ public class RepositorioCarrocerias {
     }
 
     /**
-     * Lee todas las carrocerÃƒÂ­as persistidas.
+     * Lee todas las carrocerías persistidas.
      *
-     * @return lista nueva con las carrocerÃƒÂ­as; vacÃƒÂ­a si el archivo no existe
-     * @throws IOException si falla la lectura o algÃƒÂºn registro es invÃƒÂ¡lido
+     * @return lista nueva con las carrocerías; vacía si el archivo no existe
+     * @throws IOException si falla la lectura o algún registro es inválido
      */
     public List<Carroceria> leerTodos() throws IOException {
         List<Carroceria> resultado = new ArrayList<>();
@@ -104,9 +104,9 @@ public class RepositorioCarrocerias {
     }
 
     /**
-     * Agrega una carrocerÃƒÂ­a al final del archivo sin releer todo su contenido.
+     * Agrega una carrocería al final del archivo sin releer todo su contenido.
      *
-     * @param valor carrocerÃƒÂ­a a persistir; no puede ser nula
+     * @param valor carrocería a persistir; no puede ser nula
      * @throws IOException si falla la escritura
      */
     public void append(Carroceria valor) throws IOException {
@@ -122,9 +122,9 @@ public class RepositorioCarrocerias {
     }
 
     /**
-     * Sobrescribe el archivo con el conjunto de carrocerÃƒÂ­as indicado.
+     * Sobrescribe el archivo con el conjunto de carrocerías indicado.
      *
-     * @param valores carrocerÃƒÂ­as a persistir
+     * @param valores carrocerías a persistir
      * @throws IOException si falla la escritura
      */
     public void sobrescribir(Iterable<Carroceria> valores) throws IOException {

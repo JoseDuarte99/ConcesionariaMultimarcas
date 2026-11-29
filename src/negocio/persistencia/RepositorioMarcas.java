@@ -14,13 +14,13 @@ import negocio.excepciones.DatoVehiculoInvalidoException;
 import negocio.modelo.MarcaVehiculo;
 
 /**
- * Repositorio de marcas de vehÃƒÂ­culos persistido en un archivo de texto.
+ * Repositorio de marcas de vehículos persistido en un archivo de texto.
  *
- * <p>Cada lÃƒÂ­nea del archivo contiene el nombre de una marca. Los recursos se
+ * <p>Cada línea del archivo contiene el nombre de una marca. Los recursos se
  * cierran con try-with-resources; los errores de E/S se informan con
  * {@link IOException} y no se imprime por consola.</p>
  *
- * <p>El archivo se crea automÃƒÂ¡ticamente si no existe, de modo que la carga
+ * <p>El archivo se crea automáticamente si no existe, de modo que la carga
  * inicial nunca falle por ausencia del archivo.</p>
  */
 public class RepositorioMarcas {
@@ -38,7 +38,7 @@ public class RepositorioMarcas {
     }
 
     /**
-     * Devuelve la ruta configurada, ÃƒÂºtil para diagnÃƒÂ³stico.
+     * Devuelve la ruta configurada, útil para diagnóstico.
      *
      * @return ruta del archivo de marcas
      */
@@ -47,10 +47,10 @@ public class RepositorioMarcas {
     }
 
     /**
-     * Garantiza que el archivo y su directorio existan, creÃƒÂ¡ndolos si es
+     * Garantiza que el archivo y su directorio existan, creándolos si es
      * necesario.
      *
-     * @throws IOException si falla la creaciÃƒÂ³n
+     * @throws IOException si falla la creación
      */
     /** Marcas que se cargan por defecto si el archivo no existe. */
     private static final String[] MARCAS_POR_DEFECTO = { "toyota", "ford", "renault" };
@@ -63,7 +63,7 @@ public class RepositorioMarcas {
         if (!Files.exists(archivo)) {
             Files.createFile(archivo);
             // Carga inicial con marcas por defecto para que el sistema
-            // arranque con un catÃƒÂ¡logo mÃƒÂ­nimo utilizable.
+            // arranque con un catálogo mínimo utilizable.
             try (BufferedWriter escritor = Files.newBufferedWriter(archivo, StandardCharsets.UTF_8)) {
                 for (String marca : MARCAS_POR_DEFECTO) {
                     escritor.write(marca);
@@ -76,8 +76,8 @@ public class RepositorioMarcas {
     /**
      * Lee todas las marcas persistidas.
      *
-     * @return lista nueva con las marcas; vacÃƒÂ­a si el archivo no existe
-     * @throws IOException si falla la lectura o algÃƒÂºn registro es invÃƒÂ¡lido
+     * @return lista nueva con las marcas; vacía si el archivo no existe
+     * @throws IOException si falla la lectura o algún registro es inválido
      */
     public List<MarcaVehiculo> leerTodos() throws IOException {
         List<MarcaVehiculo> resultado = new ArrayList<>();
@@ -96,7 +96,7 @@ public class RepositorioMarcas {
                 try {
                     resultado.add(new MarcaVehiculo(normalizada));
                 } catch (DatoVehiculoInvalidoException causa) {
-                    throw new IOException("Marca invÃƒÂ¡lida en el archivo de marcas: " + normalizada, causa);
+                    throw new IOException("Marca inválida en el archivo de marcas: " + normalizada, causa);
                 }
             }
         }
@@ -106,8 +106,8 @@ public class RepositorioMarcas {
     /**
      * Agrega una marca al final del archivo sin releer todo su contenido.
      *
-     * <p>La validaciÃƒÂ³n de duplicados se realiza en la capa de servicio sobre el
-     * {@link java.util.Set} en memoria; este mÃƒÂ©todo solo persiste.</p>
+     * <p>La validación de duplicados se realiza en la capa de servicio sobre el
+     * {@link java.util.Set} en memoria; este método solo persiste.</p>
      *
      * @param marca marca a persistir; no puede ser nula
      * @throws IOException si falla la escritura

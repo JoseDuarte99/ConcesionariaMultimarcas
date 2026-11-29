@@ -1,7 +1,7 @@
 package negocio.excepciones;
 
 /**
- * Se lanza cuando se intenta registrar una carrocerÃƒÂ­a que ya existe en el catÃƒÂ¡logo.
+ * Se lanza cuando se intenta registrar una carrocería que ya existe en el catálogo.
  */
 public class CarroceriaDuplicadaException extends Exception {
     private static final long serialVersionUID = 1L;

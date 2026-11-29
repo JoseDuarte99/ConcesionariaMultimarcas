@@ -7,27 +7,27 @@ import negocio.excepciones.DatoVehiculoInvalidoException;
 import negocio.util.FormatoTexto;
 
 /**
- * Representa un tipo de carrocerÃƒÂ­a aplicable a automÃƒÂ³viles y camionetas.
+ * Representa un tipo de carrocería aplicable a automóviles y camionetas.
  *
- * <p>Se distingue por su nombre, que no puede ser nulo ni estar vacÃƒÂ­o. La
- * igualdad y el cÃƒÂ³digo hash se calculan de forma insensible a mayÃƒÂºsculas y
- * minÃƒÂºsculas (y sin espacios perifÃƒÂ©ricos), de modo que dos valores con el
- * mismo nombre en distinta capitalizaciÃƒÂ³n se consideren duplicados en el
- * catÃƒÂ¡logo.</p>
+ * <p>Se distingue por su nombre, que no puede ser nulo ni estar vacío. La
+ * igualdad y el código hash se calculan de forma insensible a mayúsculas y
+ * minúsculas (y sin espacios periféricos), de modo que dos valores con el
+ * mismo nombre en distinta capitalización se consideren duplicados en el
+ * catálogo.</p>
  *
- * <p>Es una entidad de valor: su identidad estÃƒÂ¡ dada ÃƒÂºnicamente por el nombre
+ * <p>Es una entidad de valor: su identidad está dada únicamente por el nombre
  * normalizado, por lo que es apta para usarse como elemento de un
- * {@link java.util.Set} y como clave de comparaciÃƒÂ³n.</p>
+ * {@link java.util.Set} y como clave de comparación.</p>
  */
 public class Carroceria {
 
-    /** Nombre del tipo de carrocerÃƒÂ­a, ya normalizado a minÃƒÂºsculas. */
+    /** Nombre del tipo de carrocería, ya normalizado a minúsculas. */
     private final String nombre;
 
     /**
-     * Construye una carrocerÃƒÂ­a validando su nombre.
+     * Construye una carrocería validando su nombre.
      *
-     * @param nombre nombre de la carrocerÃƒÂ­a; no puede ser nulo ni vacÃƒÂ­o
+     * @param nombre nombre de la carrocería; no puede ser nulo ni vacío
      * @throws DatoVehiculoInvalidoException si el nombre es nulo o solo contiene espacios
      */
     public Carroceria(String nombre) throws DatoVehiculoInvalidoException {
@@ -38,9 +38,9 @@ public class Carroceria {
     }
 
     /**
-     * Devuelve el nombre de la carrocerÃƒÂ­a.
+     * Devuelve el nombre de la carrocería.
      *
-     * @return nombre recortado y en minÃƒÂºsculas
+     * @return nombre recortado y en minúsculas
      */
     public String getNombre() {
         return nombre;
@@ -48,16 +48,16 @@ public class Carroceria {
 
     /**
      * Devuelve la forma normalizada del nombre, usada para comparaciones e
-     * igualdad insensible a mayÃƒÂºsculas.
+     * igualdad insensible a mayúsculas.
      *
-     * @return nombre en minÃƒÂºsculas y sin espacios perifÃƒÂ©ricos
+     * @return nombre en minúsculas y sin espacios periféricos
      */
     private String normalizado() {
         return nombre.toLowerCase(Locale.ROOT);
     }
 
     /**
-     * Compara dos carrocerÃƒÂ­as por su nombre normalizado.
+     * Compara dos carrocerías por su nombre normalizado.
      *
      * @param obj objeto a comparar
      * @return {@code true} si ambos tienen el mismo nombre normalizado
@@ -75,9 +75,9 @@ public class Carroceria {
     }
 
     /**
-     * CÃƒÂ³digo hash coherente con {@link #equals(Object)}.
+     * Código hash coherente con {@link #equals(Object)}.
      *
-     * @return cÃƒÂ³digo hash del nombre normalizado
+     * @return código hash del nombre normalizado
      */
     @Override
     public int hashCode() {
@@ -85,9 +85,9 @@ public class Carroceria {
     }
 
     /**
-     * Devuelve el nombre de la carrocerÃƒÂ­a en mayÃƒÂºsculas, para mostrar en consola.
+     * Devuelve el nombre de la carrocería en mayúsculas, para mostrar en consola.
      *
-     * @return nombre en mayÃƒÂºsculas
+     * @return nombre en mayúsculas
      */
     @Override
     public String toString() {

@@ -16,23 +16,23 @@ import negocio.excepciones.VehiculoNoEncontradoException;
 import negocio.modelo.Vehiculo;
 
 /**
- * Repositorio de vehÃƒÂ­culos persistido en un archivo de texto.
+ * Repositorio de vehículos persistido en un archivo de texto.
  *
  * <p>La clave de identidad es el {@code identificador} inmutable de
- * {@link Vehiculo}. Cada operaciÃƒÂ³n lee el archivo completo y, cuando hace falta,
- * lo reescribe; asÃƒÂ­ se detectan duplicados y se pueden eliminar registros sin
+ * {@link Vehiculo}. Cada operación lee el archivo completo y, cuando hace falta,
+ * lo reescribe; así se detectan duplicados y se pueden eliminar registros sin
  * mantener estado en memoria entre llamadas.</p>
  *
  * <p>Los recursos se cierran con try-with-resources. Los errores de E/S y los
  * registros corruptos se informan con {@link IOException}; no se usan valores
  * centinela ni se imprime por consola.</p>
  *
- * <p>El archivo se crea automÃƒÂ¡ticamente si no existe, de modo que la carga
+ * <p>El archivo se crea automáticamente si no existe, de modo que la carga
  * inicial nunca falle por ausencia del archivo.</p>
  */
 public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, String> {
 
-    /** Ruta del archivo de stock, relativa al directorio de ejecuciÃƒÂ³n. */
+    /** Ruta del archivo de stock, relativa al directorio de ejecución. */
     private static final Path RUTA_POR_DEFECTO = Path.of("data", "stock.txt");
 
     /** Archivo donde se guarda el stock. */
@@ -55,7 +55,7 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
     }
 
     /**
-     * Devuelve la ruta configurada, ÃƒÂºtil para diagnÃƒÂ³stico.
+     * Devuelve la ruta configurada, útil para diagnóstico.
      *
      * @return ruta del archivo de stock
      */
@@ -64,10 +64,10 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
     }
 
     /**
-     * Garantiza que el archivo y su directorio existan, creÃƒÂ¡ndolos si es
-     * necesario. Si el archivo no existe, se crea vacÃƒÂ­o.
+     * Garantiza que el archivo y su directorio existan, creándolos si es
+     * necesario. Si el archivo no existe, se crea vacío.
      *
-     * @throws IOException si falla la creaciÃƒÂ³n del directorio o del archivo
+     * @throws IOException si falla la creación del directorio o del archivo
      */
     @Override
     public void asegurarArchivo() throws IOException {
@@ -77,24 +77,24 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
     }
 
     /**
-     * Incorpora un vehÃƒÂ­culo al archivo, verificando antes que su identificador
-     * no estÃƒÂ© repetido.
+     * Incorpora un vehículo al archivo, verificando antes que su identificador
+     * no esté repetido.
      *
-     * @param entidad vehÃƒÂ­culo a guardar; no puede ser nulo
+     * @param entidad vehículo a guardar; no puede ser nulo
      * @throws IOException                  si falla la lectura o escritura del archivo
      * @throws VehiculoDuplicadoException   si ya existe una unidad con el mismo identificador
      */
     @Override
     public void guardar(Vehiculo entidad) throws IOException, VehiculoDuplicadoException {
         if (entidad == null) {
-            throw new IOException("No se puede guardar un vehÃƒÂ­culo nulo.");
+            throw new IOException("No se puede guardar un vehículo nulo.");
         }
 
         List<Vehiculo> vehiculos = leerTodos();
         for (Vehiculo existente : vehiculos) {
             if (Objects.equals(existente.getIdentificador(), entidad.getIdentificador())) {
                 throw new VehiculoDuplicadoException(
-                        "Ya existe un vehÃƒÂ­culo con el identificador " + entidad.getIdentificador() + ".");
+                        "Ya existe un vehículo con el identificador " + entidad.getIdentificador() + ".");
             }
         }
         vehiculos.add(entidad);
@@ -102,11 +102,11 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
     }
 
     /**
-     * Busca un vehÃƒÂ­culo recorriendo los registros del archivo.
+     * Busca un vehículo recorriendo los registros del archivo.
      *
      * @param id identificador buscado
-     * @return vehÃƒÂ­culo encontrado
-     * @throws IOException                   si falla la lectura o algÃƒÂºn registro estÃƒÂ¡ corrupto
+     * @return vehículo encontrado
+     * @throws IOException                   si falla la lectura o algún registro está corrupto
      * @throws VehiculoNoEncontradoException si no existe una unidad con ese identificador
      */
     @Override
@@ -117,14 +117,14 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
             }
         }
         throw new VehiculoNoEncontradoException(
-                "No se encontrÃƒÂ³ un vehÃƒÂ­culo con el identificador " + id + ".");
+                "No se encontró un vehículo con el identificador " + id + ".");
     }
 
     /**
      * Devuelve todas las unidades persistidas, reconstruidas desde el archivo.
      *
-     * @return lista nueva con los vehÃƒÂ­culos; vacÃƒÂ­a si el archivo no existe
-     * @throws IOException si falla la lectura o algÃƒÂºn registro estÃƒÂ¡ corrupto
+     * @return lista nueva con los vehículos; vacía si el archivo no existe
+     * @throws IOException si falla la lectura o algún registro está corrupto
      */
     @Override
     public List<Vehiculo> listarTodos() throws IOException {
@@ -151,14 +151,14 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
             }
         }
         throw new VehiculoNoEncontradoException(
-                "No se encontrÃƒÂ³ un vehÃƒÂ­culo con el identificador " + id + ".");
+                "No se encontró un vehículo con el identificador " + id + ".");
     }
 
     /**
      * Lee y decodifica todos los registros del archivo.
      *
-     * @return lista nueva con los vehÃƒÂ­culos; vacÃƒÂ­a si el archivo no existe
-     * @throws IOException si falla la lectura o algÃƒÂºn registro estÃƒÂ¡ corrupto
+     * @return lista nueva con los vehículos; vacía si el archivo no existe
+     * @throws IOException si falla la lectura o algún registro está corrupto
      */
     private List<Vehiculo> leerTodos() throws IOException {
         List<Vehiculo> resultado = new ArrayList<>();
@@ -177,7 +177,7 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
                 try {
                     resultado.add(VehiculoCodec.decodificar(linea));
                 } catch (IOException causa) {
-                    throw new IOException("Registro invÃƒÂ¡lido en la lÃƒÂ­nea " + numeroLinea
+                    throw new IOException("Registro inválido en la línea " + numeroLinea
                             + " de " + archivo + ": " + causa.getMessage(), causa);
                 }
             }
@@ -186,10 +186,10 @@ public class RepositorioVehiculos implements RepositorioGenerico<Vehiculo, Strin
     }
 
     /**
-     * Sobrescribe el archivo con los vehÃƒÂ­culos recibidos.
+     * Sobrescribe el archivo con los vehículos recibidos.
      *
      * @param vehiculos lista completa a persistir
-     * @throws IOException si falla la creaciÃƒÂ³n del directorio o la escritura
+     * @throws IOException si falla la creación del directorio o la escritura
      */
     private void escribirTodos(List<Vehiculo> vehiculos) throws IOException {
         Path carpeta = archivo.getParent();

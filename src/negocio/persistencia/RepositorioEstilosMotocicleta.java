@@ -16,11 +16,11 @@ import negocio.modelo.EstiloMotocicleta;
 /**
  * Repositorio de estilos de motocicleta persistido en un archivo de texto.
  *
- * <p>Cada lÃƒÂ­nea del archivo contiene el nombre de un estilo. Los recursos se
+ * <p>Cada línea del archivo contiene el nombre de un estilo. Los recursos se
  * cierran con try-with-resources; los errores de E/S se informan con
  * {@link IOException} y no se imprime por consola.</p>
  *
- * <p>El archivo se crea automÃƒÂ¡ticamente si no existe, de modo que la carga
+ * <p>El archivo se crea automáticamente si no existe, de modo que la carga
  * inicial nunca falle por ausencia del archivo.</p>
  */
 public class RepositorioEstilosMotocicleta {
@@ -43,7 +43,7 @@ public class RepositorioEstilosMotocicleta {
     }
 
     /**
-     * Devuelve la ruta configurada, ÃƒÂºtil para diagnÃƒÂ³stico.
+     * Devuelve la ruta configurada, útil para diagnóstico.
      *
      * @return ruta del archivo de estilos
      */
@@ -52,10 +52,10 @@ public class RepositorioEstilosMotocicleta {
     }
 
     /**
-     * Garantiza que el archivo y su directorio existan, creÃƒÂ¡ndolos si es
+     * Garantiza que el archivo y su directorio existan, creándolos si es
      * necesario.
      *
-     * @throws IOException si falla la creaciÃƒÂ³n
+     * @throws IOException si falla la creación
      */
     public void asegurarArchivo() throws IOException {
         Path carpeta = archivo.getParent();
@@ -76,8 +76,8 @@ public class RepositorioEstilosMotocicleta {
     /**
      * Lee todos los estilos persistidos.
      *
-     * @return lista nueva con los estilos; vacÃƒÂ­a si el archivo no existe
-     * @throws IOException si falla la lectura o algÃƒÂºn registro es invÃƒÂ¡lido
+     * @return lista nueva con los estilos; vacía si el archivo no existe
+     * @throws IOException si falla la lectura o algún registro es inválido
      */
     public List<EstiloMotocicleta> leerTodos() throws IOException {
         List<EstiloMotocicleta> resultado = new ArrayList<>();

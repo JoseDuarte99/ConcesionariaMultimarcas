@@ -1,7 +1,7 @@
 package negocio.excepciones;
 
 /**
- * Se lanza cuando se busca o elimina una carrocerÃƒÂ­a que no existe en el catÃƒÂ¡logo.
+ * Se lanza cuando se busca o elimina una carrocería que no existe en el catálogo.
  */
 public class CarroceriaNoEncontradaException extends Exception {
     private static final long serialVersionUID = 1L;

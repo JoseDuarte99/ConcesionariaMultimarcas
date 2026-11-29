@@ -9,29 +9,29 @@ import negocio.modelo.interfaces.Cotizable;
 import negocio.util.FormatoTexto;
 
 /**
- * RepresentaciÃƒÂ³n abstracta de un vehÃƒÂ­culo del stock de la concesionaria.
+ * Representación abstracta de un vehículo del stock de la concesionaria.
  *
  * <p>Concentra los atributos comunes a todas las unidades (identificador,
- * marca, modelo, aÃƒÂ±o, color, condiciÃƒÂ³n, kilometraje y valor comercial) y
- * define el contrato polimÃƒÂ³rfico que deben cumplir las subclases concretas.</p>
+ * marca, modelo, año, color, condición, kilometraje y valor comercial) y
+ * define el contrato polimórfico que deben cumplir las subclases concretas.</p>
  *
  * <p>Implementa {@link Cotizable}: el valor comercial base es el almacenado
  * en {@code valorComercial}; las subclases pueden sobrescribir
- * {@link #calcularValorComercial()} si aplican reglas especÃƒÂ­ficas (por ejemplo,
- * depreciaciÃƒÂ³n segÃƒÂºn la condiciÃƒÂ³n).</p>
+ * {@link #calcularValorComercial()} si aplican reglas específicas (por ejemplo,
+ * depreciación según la condición).</p>
  *
- * <p>La identidad del vehÃƒÂ­culo estÃƒÂ¡ dada por su {@code identificador}
- * (patente o cÃƒÂ³digo interno), que es inmutable una vez creado el objeto y
- * servirÃƒÂ¡ de clave de igualdad en la Issue #4.</p>
+ * <p>La identidad del vehículo está dada por su {@code identificador}
+ * (patente o código interno), que es inmutable una vez creado el objeto y
+ * servirá de clave de igualdad en la Issue #4.</p>
  *
- * <p>Las invariantes de dominio (kilometraje coherente con la condiciÃƒÂ³n,
- * valores no negativos, identificador no vacÃƒÂ­o, etc.) se validan en el
- * constructor y en los mutadores. Un estado invÃƒÂ¡lido se informa lanzando
+ * <p>Las invariantes de dominio (kilometraje coherente con la condición,
+ * valores no negativos, identificador no vacío, etc.) se validan en el
+ * constructor y en los mutadores. Un estado inválido se informa lanzando
  * {@link DatoVehiculoInvalidoException}, nunca con un valor centinela.</p>
  */
 public abstract class Vehiculo implements Cotizable {
 
-    /** Identificador ÃƒÂºnico del vehÃƒÂ­culo (patente o cÃƒÂ³digo interno). Inmutable. */
+    /** Identificador único del vehículo (patente o código interno). Inmutable. */
     private final String identificador;
 
     private MarcaVehiculo marca;
@@ -43,15 +43,15 @@ public abstract class Vehiculo implements Cotizable {
     private double valorComercial;
 
     /**
-     * Construye un vehÃƒÂ­culo con todos sus atributos comunes.
+     * Construye un vehículo con todos sus atributos comunes.
      *
-     * @param identificador   clave de identidad ÃƒÂºnica (patente o cÃƒÂ³digo interno)
+     * @param identificador   clave de identidad única (patente o código interno)
      * @param marca           marca comercial
      * @param modelo          modelo comercial
-     * @param anio            aÃƒÂ±o de fabricaciÃƒÂ³n
+     * @param anio            año de fabricación
      * @param color           color de la unidad
-     * @param condicion       condiciÃƒÂ³n comercial (nuevo/usado)
-     * @param kilometraje     kilÃƒÂ³metros recorridos
+     * @param condicion       condición comercial (nuevo/usado)
+     * @param kilometraje     kilómetros recorridos
      * @param valorComercial  valor comercial estimado
      * @throws DatoVehiculoInvalidoException si alguno de los datos viola una invariante del dominio
      */
@@ -78,9 +78,9 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Devuelve el identificador ÃƒÂºnico del vehÃƒÂ­culo.
+     * Devuelve el identificador único del vehículo.
      *
-     * @return patente o cÃƒÂ³digo interno
+     * @return patente o código interno
      */
     public String getIdentificador() {
         return identificador;
@@ -99,7 +99,7 @@ public abstract class Vehiculo implements Cotizable {
      * Asigna la marca comercial.
      *
      * @param marca nueva marca
-     * @throws DatoVehiculoInvalidoException si la marca es nula o estÃƒÂ¡ vacÃƒÂ­a
+     * @throws DatoVehiculoInvalidoException si la marca es nula o está vacía
      */
     public void setMarca(MarcaVehiculo marca) throws DatoVehiculoInvalidoException {
         validarNoNulo(marca, "marca");
@@ -119,7 +119,7 @@ public abstract class Vehiculo implements Cotizable {
      * Asigna el modelo comercial.
      *
      * @param modelo nuevo modelo
-     * @throws DatoVehiculoInvalidoException si el modelo es nulo o estÃƒÂ¡ vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el modelo es nulo o está vacío
      */
     public void setModelo(String modelo) throws DatoVehiculoInvalidoException {
         validarTextoNoVacio(modelo, "modelo");
@@ -127,19 +127,19 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Devuelve el aÃƒÂ±o de fabricaciÃƒÂ³n.
+     * Devuelve el año de fabricación.
      *
-     * @return aÃƒÂ±o
+     * @return año
      */
     public int getAnio() {
         return anio;
     }
 
     /**
-     * Asigna el aÃƒÂ±o de fabricaciÃƒÂ³n.
+     * Asigna el año de fabricación.
      *
-     * @param anio nuevo aÃƒÂ±o
-     * @throws DatoVehiculoInvalidoException si el aÃƒÂ±o no es positivo
+     * @param anio nuevo año
+     * @throws DatoVehiculoInvalidoException si el año no es positivo
      */
     public void setAnio(int anio) throws DatoVehiculoInvalidoException {
         validarAnio(anio);
@@ -159,7 +159,7 @@ public abstract class Vehiculo implements Cotizable {
      * Asigna el color de la unidad.
      *
      * @param color nuevo color
-     * @throws DatoVehiculoInvalidoException si el color es nulo o estÃƒÂ¡ vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el color es nulo o está vacío
      */
     public void setColor(String color) throws DatoVehiculoInvalidoException {
         validarTextoNoVacio(color, "color");
@@ -167,22 +167,22 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Devuelve la condiciÃƒÂ³n comercial.
+     * Devuelve la condición comercial.
      *
-     * @return condiciÃƒÂ³n (nuevo/usado)
+     * @return condición (nuevo/usado)
      */
     public CondicionVehiculo getCondicion() {
         return condicion;
     }
 
     /**
-     * Asigna la condiciÃƒÂ³n comercial.
+     * Asigna la condición comercial.
      *
-     * <p>Si la condiciÃƒÂ³n cambia, se revalida el kilometraje actual para no
-     * dejar una unidad NUEVO con kilÃƒÂ³metros o una USADO sin ellos.</p>
+     * <p>Si la condición cambia, se revalida el kilometraje actual para no
+     * dejar una unidad NUEVO con kilómetros o una USADO sin ellos.</p>
      *
-     * @param condicion nueva condiciÃƒÂ³n
-     * @throws DatoVehiculoInvalidoException si la condiciÃƒÂ³n es nula o el kilometraje actual es incompatible
+     * @param condicion nueva condición
+     * @throws DatoVehiculoInvalidoException si la condición es nula o el kilometraje actual es incompatible
      */
     public void setCondicion(CondicionVehiculo condicion) throws DatoVehiculoInvalidoException {
         validarCondicion(condicion);
@@ -191,7 +191,7 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Devuelve los kilÃƒÂ³metros recorridos.
+     * Devuelve los kilómetros recorridos.
      *
      * @return kilometraje
      */
@@ -200,10 +200,10 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Asigna los kilÃƒÂ³metros recorridos.
+     * Asigna los kilómetros recorridos.
      *
      * @param kilometraje nuevo kilometraje
-     * @throws DatoVehiculoInvalidoException si es negativo o incompatible con la condiciÃƒÂ³n actual
+     * @throws DatoVehiculoInvalidoException si es negativo o incompatible con la condición actual
      */
     public void setKilometraje(int kilometraje) throws DatoVehiculoInvalidoException {
         validarKilometraje(this.condicion, kilometraje);
@@ -231,15 +231,15 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Compara dos vehÃƒÂ­culos por su identidad de negocio.
+     * Compara dos vehículos por su identidad de negocio.
      *
-     * <p>Dos vehÃƒÂ­culos son iguales si y solo si son del mismo tipo concreto y
-     * comparten el mismo {@code identificador} (patente o cÃƒÂ³digo interno). La
-     * comparaciÃƒÂ³n es estricta por clase: un {@code Auto} y una
+     * <p>Dos vehículos son iguales si y solo si son del mismo tipo concreto y
+     * comparten el mismo {@code identificador} (patente o código interno). La
+     * comparación es estricta por clase: un {@code Auto} y una
      * {@code Camioneta} con la misma patente no se consideran iguales.</p>
      *
      * @param obj objeto a comparar
-     * @return {@code true} si ambos vehÃƒÂ­culos tienen la misma identidad
+     * @return {@code true} si ambos vehículos tienen la misma identidad
      */
     @Override
     public boolean equals(Object obj) {
@@ -254,12 +254,12 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * CÃƒÂ³digo hash coherente con {@link #equals(Object)}.
+     * Código hash coherente con {@link #equals(Object)}.
      *
-     * <p>Se basa ÃƒÂºnicamente en el {@code identificador}, que es la clave de
+     * <p>Se basa únicamente en el {@code identificador}, que es la clave de
      * igualdad.</p>
      *
-     * @return cÃƒÂ³digo hash del vehÃƒÂ­culo
+     * @return código hash del vehículo
      */
     @Override
     public int hashCode() {
@@ -267,18 +267,18 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Tipo de vehÃƒÂ­culo segÃƒÂºn la jerarquÃƒÂ­a concreta.
+     * Tipo de vehículo según la jerarquía concreta.
      *
      * @return constante de {@link TipoVehiculo} correspondiente a la subclase
      */
     public abstract TipoVehiculo getTipoVehiculo();
 
     /**
-     * Calcula el valor comercial estimado del vehÃƒÂ­culo.
+     * Calcula el valor comercial estimado del vehículo.
      *
-     * <p>ImplementaciÃƒÂ³n base: devuelve el {@code valorComercial} almacenado.
-     * Las subclases pueden sobrescribir este mÃƒÂ©todo para aplicar reglas
-     * especÃƒÂ­ficas (por ejemplo, depreciaciÃƒÂ³n por condiciÃƒÂ³n).</p>
+     * <p>Implementación base: devuelve el {@code valorComercial} almacenado.
+     * Las subclases pueden sobrescribir este método para aplicar reglas
+     * específicas (por ejemplo, depreciación por condición).</p>
      *
      * @return valor comercial estimado, mayor o igual que cero
      */
@@ -288,10 +288,10 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Arma la descripciÃƒÂ³n comÃƒÂºn de los atributos compartidos por todas las
-     * subclases, para reutilizarla en {@link #toString()} sin duplicar cÃƒÂ³digo.
+     * Arma la descripción común de los atributos compartidos por todas las
+     * subclases, para reutilizarla en {@link #toString()} sin duplicar código.
      *
-     * @return texto con los campos comunes del vehÃƒÂ­culo
+     * @return texto con los campos comunes del vehículo
      */
     protected String descripcionComun() {
         return "identificador=" + FormatoTexto.capitalizarPalabras(identificador)
@@ -305,12 +305,12 @@ public abstract class Vehiculo implements Cotizable {
     }
 
     /**
-     * Devuelve la ficha tÃƒÂ©cnica completa del vehÃƒÂ­culo.
+     * Devuelve la ficha técnica completa del vehículo.
      *
      * <p>Incluye todos los atributos comunes y se sobrescribe en cada subclase
-     * para agregar el campo especÃƒÂ­fico (carrocerÃƒÂ­a o estilo).</p>
+     * para agregar el campo específico (carrocería o estilo).</p>
      *
-     * @return representaciÃƒÂ³n legible del vehÃƒÂ­culo
+     * @return representación legible del vehículo
      */
     @Override
     public String toString() {
@@ -343,44 +343,44 @@ public abstract class Vehiculo implements Cotizable {
             throws DatoVehiculoInvalidoException {
         if (valor == null || valor.trim().isEmpty()) {
             throw new DatoVehiculoInvalidoException(
-                    "El campo " + nombreCampo + " no puede estar vacÃƒÂ­o.");
+                    "El campo " + nombreCampo + " no puede estar vacío.");
         }
     }
 
     /**
-     * Verifica que el aÃƒÂ±o de fabricaciÃƒÂ³n sea positivo.
+     * Verifica que el año de fabricación sea positivo.
      *
-     * @param anio aÃƒÂ±o a validar
-     * @throws DatoVehiculoInvalidoException si el aÃƒÂ±o no es positivo
+     * @param anio año a validar
+     * @throws DatoVehiculoInvalidoException si el año no es positivo
      */
     private static void validarAnio(int anio) throws DatoVehiculoInvalidoException {
         if (anio <= 0) {
-            throw new DatoVehiculoInvalidoException("El aÃƒÂ±o de fabricaciÃƒÂ³n debe ser positivo.");
+            throw new DatoVehiculoInvalidoException("El año de fabricación debe ser positivo.");
         }
     }
 
     /**
-     * Verifica que la condiciÃƒÂ³n comercial estÃƒÂ© presente.
+     * Verifica que la condición comercial esté presente.
      *
-     * @param condicion condiciÃƒÂ³n a validar
-     * @throws DatoVehiculoInvalidoException si la condiciÃƒÂ³n es nula
+     * @param condicion condición a validar
+     * @throws DatoVehiculoInvalidoException si la condición es nula
      */
     private static void validarCondicion(CondicionVehiculo condicion)
             throws DatoVehiculoInvalidoException {
         if (condicion == null) {
-            throw new DatoVehiculoInvalidoException("La condiciÃƒÂ³n del vehÃƒÂ­culo es obligatoria.");
+            throw new DatoVehiculoInvalidoException("La condición del vehículo es obligatoria.");
         }
     }
 
     /**
-     * Verifica la coherencia entre condiciÃƒÂ³n y kilometraje.
+     * Verifica la coherencia entre condición y kilometraje.
      *
      * <p>Una unidad NUEVO debe tener exactamente 0 km; una USADO debe tener
      * kilometraje mayor que cero.</p>
      *
-     * @param condicion   condiciÃƒÂ³n comercial vigente
-     * @param kilometraje kilÃƒÂ³metros a validar
-     * @throws DatoVehiculoInvalidoException si el kilometraje es negativo o no coincide con la condiciÃƒÂ³n
+     * @param condicion   condición comercial vigente
+     * @param kilometraje kilómetros a validar
+     * @throws DatoVehiculoInvalidoException si el kilometraje es negativo o no coincide con la condición
      */
     private static void validarKilometraje(CondicionVehiculo condicion, int kilometraje)
             throws DatoVehiculoInvalidoException {
@@ -389,16 +389,16 @@ public abstract class Vehiculo implements Cotizable {
         }
         if (condicion == CondicionVehiculo.NUEVO && kilometraje != 0) {
             throw new DatoVehiculoInvalidoException(
-                    "Un vehÃƒÂ­culo NUEVO no puede tener kilometraje mayor que cero.");
+                    "Un vehículo NUEVO no puede tener kilometraje mayor que cero.");
         }
         if (condicion == CondicionVehiculo.USADO && kilometraje == 0) {
             throw new DatoVehiculoInvalidoException(
-                    "Un vehÃƒÂ­culo USADO debe tener kilometraje mayor que cero.");
+                    "Un vehículo USADO debe tener kilometraje mayor que cero.");
         }
     }
 
     /**
-     * Verifica que el valor comercial sea un nÃƒÂºmero finito y no negativo.
+     * Verifica que el valor comercial sea un número finito y no negativo.
      *
      * @param valorComercial valor a validar
      * @throws DatoVehiculoInvalidoException si es negativo, NaN o infinito
@@ -408,7 +408,7 @@ public abstract class Vehiculo implements Cotizable {
         if (Double.isNaN(valorComercial) || Double.isInfinite(valorComercial)
                 || valorComercial < 0) {
             throw new DatoVehiculoInvalidoException(
-                    "El valor comercial debe ser un nÃƒÂºmero finito mayor o igual que cero.");
+                    "El valor comercial debe ser un número finito mayor o igual que cero.");
         }
     }
 }

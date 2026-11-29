@@ -27,3 +27,6 @@ material_catedra/
 *~
 .DS_Store
 Thumbs.db
+
+# Documentacion Javadoc autogenerada (se genera localmente, no se versiona)
+docs/javadoc/

@@ -19,27 +19,27 @@ import negocio.servicio.EstiloMotocicletaService;
 import negocio.servicio.MarcaService;
 
 /**
- * Formularios por consola para construir vehÃƒÂ­culos del stock.
+ * Formularios por consola para construir vehículos del stock.
  *
- * <p>Cada mÃƒÂ©todo solicita un ÃƒÂºnico dato por vez y devuelve una instancia
+ * <p>Cada método solicita un único dato por vez y devuelve una instancia
  * concreta como {@link Vehiculo}, aplicando polimorfismo: el servicio no
  * necesita conocer la subclase. Esta clase no guarda ni persiste nada; solo
- * concentra la captura y delega la validaciÃƒÂ³n definitiva de invariantes en el
+ * concentra la captura y delega la validación definitiva de invariantes en el
  * constructor de cada entidad del modelo.</p>
  *
- * <p>Los rangos que se validan al leer (aÃƒÂ±o mayor a cero, kilometraje mayor a
+ * <p>Los rangos que se validan al leer (año mayor a cero, kilometraje mayor a
  * cero, valor no negativo) son controles de formato para reintentar sin perder
  * el formulario. La invariante de dominio sigue viviendo en el modelo.</p>
  */
 public class FormulariosVehiculo {
 
-    /** Entrada compartida con el menÃƒÂº principal. */
+    /** Entrada compartida con el menú principal. */
     private final EntradaConsola entrada;
 
-    /** Servicio de marcas disponible para seleccionar la marca del vehÃƒÂ­culo. */
+    /** Servicio de marcas disponible para seleccionar la marca del vehículo. */
     private final MarcaService marcaService;
 
-    /** Servicio de carrocerÃƒÂ­as disponible para seleccionar la carrocerÃƒÂ­a. */
+    /** Servicio de carrocerías disponible para seleccionar la carrocería. */
     private final CarroceriaService carroceriaService;
 
     /** Servicio de estilos disponible para seleccionar el estilo. */
@@ -47,13 +47,13 @@ public class FormulariosVehiculo {
 
     /**
      * Crea los formularios usando una entrada de consola y los servicios de
-     * catÃƒÂ¡logos.
+     * catálogos.
      *
      * @param entrada            lector de consola; no puede ser nulo
      * @param marcaService       servicio de marcas; no puede ser nulo
-     * @param carroceriaService  servicio de carrocerÃƒÂ­as; no puede ser nulo
+     * @param carroceriaService  servicio de carrocerías; no puede ser nulo
      * @param estiloService      servicio de estilos; no puede ser nulo
-     * @throws NullPointerException si algÃƒÂºn argumento es nulo
+     * @throws NullPointerException si algún argumento es nulo
      */
     public FormulariosVehiculo(EntradaConsola entrada, MarcaService marcaService,
             CarroceriaService carroceriaService, EstiloMotocicletaService estiloService) {
@@ -66,7 +66,7 @@ public class FormulariosVehiculo {
     /**
      * Solicita los datos y construye un {@link Auto}.
      *
-     * @return automÃƒÂ³vil listo para dar de alta
+     * @return automóvil listo para dar de alta
      * @throws DatoVehiculoInvalidoException si un dato no respeta una invariante del dominio
      */
     public Vehiculo solicitarAuto() throws DatoVehiculoInvalidoException {
@@ -111,11 +111,11 @@ public class FormulariosVehiculo {
     /**
      * Lee los atributos comunes a las tres subclases.
      *
-     * <p>Si la condiciÃƒÂ³n es {@link CondicionVehiculo#NUEVO}, el kilometraje se
+     * <p>Si la condición es {@link CondicionVehiculo#NUEVO}, el kilometraje se
      * fija en cero y no se pide; para {@link CondicionVehiculo#USADO} se solicita
      * y el modelo valida que sea mayor que cero.</p>
      *
-     * @return datos comunes ya validados sintÃƒÂ¡cticamente
+     * @return datos comunes ya validados sintácticamente
      * @throws DatoVehiculoInvalidoException si no hay marcas cargadas
      */
     private DatosComunes solicitarDatosComunes() throws DatoVehiculoInvalidoException {
@@ -142,10 +142,10 @@ public class FormulariosVehiculo {
     }
 
     /**
-     * Muestra el catÃƒÂ¡logo de marcas y devuelve la seleccionada.
+     * Muestra el catálogo de marcas y devuelve la seleccionada.
      *
      * @return marca elegida
-     * @throws DatoVehiculoInvalidoException si el catÃƒÂ¡logo estÃƒÂ¡ vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el catálogo está vacío
      */
     private MarcaVehiculo seleccionarMarca() throws DatoVehiculoInvalidoException {
         List<MarcaVehiculo> marcasDisponibles = marcaService.listarMarcas();
@@ -169,10 +169,10 @@ public class FormulariosVehiculo {
     }
 
     /**
-     * Muestra el catÃƒÂ¡logo de carrocerÃƒÂ­as y devuelve la seleccionada.
+     * Muestra el catálogo de carrocerías y devuelve la seleccionada.
      *
-     * @return carrocerÃƒÂ­a elegida
-     * @throws DatoVehiculoInvalidoException si el catÃƒÂ¡logo estÃƒÂ¡ vacÃƒÂ­o
+     * @return carrocería elegida
+     * @throws DatoVehiculoInvalidoException si el catálogo está vacío
      */
     private Carroceria seleccionarCarroceria() throws DatoVehiculoInvalidoException {
         List<Carroceria> disponibles = carroceriaService.listarCarrocerias();
@@ -196,10 +196,10 @@ public class FormulariosVehiculo {
     }
 
     /**
-     * Muestra el catÃƒÂ¡logo de estilos y devuelve el seleccionado.
+     * Muestra el catálogo de estilos y devuelve el seleccionado.
      *
      * @return estilo de motocicleta elegido
-     * @throws DatoVehiculoInvalidoException si el catÃƒÂ¡logo estÃƒÂ¡ vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el catálogo está vacío
      */
     private EstiloMotocicleta seleccionarEstilo() throws DatoVehiculoInvalidoException {
         List<EstiloMotocicleta> disponibles = estiloService.listarEstilos();

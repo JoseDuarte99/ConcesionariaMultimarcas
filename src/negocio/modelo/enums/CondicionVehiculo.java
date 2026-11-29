@@ -1,10 +1,10 @@
 package negocio.modelo.enums;
 
 /**
- * CondiciÃƒÂ³n comercial de un vehÃƒÂ­culo dentro del stock.
+ * Condición comercial de un vehículo dentro del stock.
  *
- * <p>Permite expresar de forma explÃƒÂ­cita si la unidad es nueva o usada, sin
- * depender de convenciones implÃƒÂ­citas sobre el kilometraje.</p>
+ * <p>Permite expresar de forma explícita si la unidad es nueva o usada, sin
+ * depender de convenciones implícitas sobre el kilometraje.</p>
  */
 public enum CondicionVehiculo {
 

@@ -16,21 +16,21 @@ import negocio.modelo.Carroceria;
 import negocio.persistencia.RepositorioCarrocerias;
 
 /**
- * Gestiona el catÃƒÂ¡logo de carrocerÃƒÂ­as de vehÃƒÂ­culos en memoria y en disco.
+ * Gestiona el catálogo de carrocerías de vehículos en memoria y en disco.
  *
  * <p>Mantiene un {@link LinkedHashSet} en memoria para evitar duplicados y
- * conservar el orden de inserciÃƒÂ³n. La persistencia se delega en
+ * conservar el orden de inserción. La persistencia se delega en
  * {@link RepositorioCarrocerias}. No lee ni escribe por consola.</p>
  */
 public class CarroceriaService {
 
-    /** Repositorio de persistencia de las carrocerÃƒÂ­as. */
+    /** Repositorio de persistencia de las carrocerías. */
     private final RepositorioCarrocerias repositorio;
 
-    /** CatÃƒÂ¡logo en memoria, sin duplicados y con orden de inserciÃƒÂ³n. */
+    /** Catálogo en memoria, sin duplicados y con orden de inserción. */
     private final Set<Carroceria> carrocerias;
 
-    /** Servicio de stock, usado para bloquear el borrado de carrocerÃƒÂ­as en uso. */
+    /** Servicio de stock, usado para bloquear el borrado de carrocerías en uso. */
     private StockService stockService;
 
     /**
@@ -43,7 +43,7 @@ public class CarroceriaService {
     /**
      * Crea el servicio con una ruta de archivo configurable.
      *
-     * @param archivo ruta del archivo de carrocerÃƒÂ­as; no puede ser nula
+     * @param archivo ruta del archivo de carrocerías; no puede ser nula
      */
     public CarroceriaService(Path archivo) {
         this.repositorio = new RepositorioCarrocerias(archivo);
@@ -52,7 +52,7 @@ public class CarroceriaService {
 
     /**
      * Inyecta el servicio de stock, usado para bloquear el borrado de
-     * carrocerÃƒÂ­as que todavÃƒÂ­a estÃƒÂ¡n en uso.
+     * carrocerías que todavía están en uso.
      *
      * @param stockService servicio de stock; puede ser nulo para desactivar el bloqueo
      */
@@ -61,9 +61,9 @@ public class CarroceriaService {
     }
 
     /**
-     * Carga las carrocerÃƒÂ­as desde el archivo a memoria, recreando el catÃƒÂ¡logo.
+     * Carga las carrocerías desde el archivo a memoria, recreando el catálogo.
      *
-     * @throws IOException si falla la lectura o la creaciÃƒÂ³n del archivo
+     * @throws IOException si falla la lectura o la creación del archivo
      */
     public void cargar() throws IOException {
         repositorio.asegurarArchivo();
@@ -74,30 +74,30 @@ public class CarroceriaService {
     }
 
     /**
-     * Devuelve una vista no modificable del catÃƒÂ¡logo en memoria.
+     * Devuelve una vista no modificable del catálogo en memoria.
      *
-     * @return conjunto inmodificable de carrocerÃƒÂ­as
+     * @return conjunto inmodificable de carrocerías
      */
     public Set<Carroceria> obtenerCarrocerias() {
         return Collections.unmodifiableSet(carrocerias);
     }
 
     /**
-     * Devuelve una copia del catÃƒÂ¡logo como lista, ÃƒÂºtil para menÃƒÂºs numerados.
+     * Devuelve una copia del catálogo como lista, útil para menús numerados.
      *
-     * @return lista nueva con las carrocerÃƒÂ­as en orden de inserciÃƒÂ³n
+     * @return lista nueva con las carrocerías en orden de inserción
      */
     public List<Carroceria> listarCarrocerias() {
         return new ArrayList<>(carrocerias);
     }
 
     /**
-     * Agrega una nueva carrocerÃƒÂ­a al catÃƒÂ¡logo y la persiste.
+     * Agrega una nueva carrocería al catálogo y la persiste.
      *
-     * @param nombre nombre de la carrocerÃƒÂ­a a agregar
-     * @return la carrocerÃƒÂ­a creada
-     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacÃƒÂ­o
-     * @throws CarroceriaDuplicadaException  si la carrocerÃƒÂ­a ya existe
+     * @param nombre nombre de la carrocería a agregar
+     * @return la carrocería creada
+     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacío
+     * @throws CarroceriaDuplicadaException  si la carrocería ya existe
      * @throws IOException                  si falla la persistencia
      */
     public Carroceria agregar(String nombre)
@@ -116,11 +116,11 @@ public class CarroceriaService {
     }
 
     /**
-     * Elimina una carrocerÃƒÂ­a existente del catÃƒÂ¡logo y reescribe el archivo.
+     * Elimina una carrocería existente del catálogo y reescribe el archivo.
      *
-     * @param nombre nombre de la carrocerÃƒÂ­a a eliminar
-     * @throws CarroceriaNoEncontradaException si la carrocerÃƒÂ­a no existe
-     * @throws CarroceriaEnUsoException       si la carrocerÃƒÂ­a estÃƒÂ¡ en uso en el stock
+     * @param nombre nombre de la carrocería a eliminar
+     * @throws CarroceriaNoEncontradaException si la carrocería no existe
+     * @throws CarroceriaEnUsoException       si la carrocería está en uso en el stock
      * @throws IOException                    si falla la persistencia
      */
     public void eliminar(String nombre)

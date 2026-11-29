@@ -24,21 +24,21 @@ import negocio.persistencia.RepositorioGenerico;
 import negocio.persistencia.RepositorioVehiculos;
 
 /**
- * Centraliza la lÃƒÂ³gica de negocio y la gestiÃƒÂ³n del stock de la concesionaria.
+ * Centraliza la lógica de negocio y la gestión del stock de la concesionaria.
  *
  * <p>Opera sobre colecciones tipadas en memoria ({@link List} y {@link Map}) y
  * delega la persistencia en un {@link RepositorioGenerico}. No lee ni escribe
- * por consola: recibe parÃƒÂ¡metros, devuelve resultados o lanza excepciones.</p>
+ * por consola: recibe parámetros, devuelve resultados o lanza excepciones.</p>
  */
 public class StockService {
 
     /** Repositorio encargado de la persistencia del stock. */
     private final RepositorioGenerico<Vehiculo, String> repositorio;
 
-    /** ColecciÃƒÂ³n de trabajo con todo el stock en memoria. */
+    /** Colección de trabajo con todo el stock en memoria. */
     private final List<Vehiculo> stock;
 
-    /** ÃƒÂndice por identificador para acceso rÃƒÂ¡pido y detecciÃƒÂ³n de duplicados. */
+    /** Índice por identificador para acceso rápido y detección de duplicados. */
     private final Map<String, Vehiculo> indice;
 
     /**
@@ -50,7 +50,7 @@ public class StockService {
     }
 
     /**
-     * Crea el servicio con un repositorio inyectado, ÃƒÂºtil para pruebas o para
+     * Crea el servicio con un repositorio inyectado, útil para pruebas o para
      * configurar una ruta de archivo distinta.
      *
      * @param repositorio repositorio de persistencia; no puede ser nulo
@@ -67,9 +67,9 @@ public class StockService {
 
     /**
      * Carga el stock desde el repositorio, reconstruyendo las colecciones en
-     * memoria. Si el archivo no existe, se crea vacÃƒÂ­o antes de leer.
+     * memoria. Si el archivo no existe, se crea vacío antes de leer.
      *
-     * @throws IOException si falla la creaciÃƒÂ³n o la lectura del archivo
+     * @throws IOException si falla la creación o la lectura del archivo
      */
     public void cargar() throws IOException {
         repositorio.asegurarArchivo();
@@ -91,21 +91,21 @@ public class StockService {
     }
 
     /**
-     * Da de alta un vehÃƒÂ­culo en el stock.
+     * Da de alta un vehículo en el stock.
      *
-     * @param vehiculo vehÃƒÂ­culo a incorporar
-     * @throws DatoVehiculoInvalidoException si el vehÃƒÂ­culo es nulo
-     * @throws VehiculoDuplicadoException    si ya existe un vehÃƒÂ­culo con el mismo identificador
+     * @param vehiculo vehículo a incorporar
+     * @throws DatoVehiculoInvalidoException si el vehículo es nulo
+     * @throws VehiculoDuplicadoException    si ya existe un vehículo con el mismo identificador
      * @throws IOException                   si falla la persistencia
      */
     public void alta(Vehiculo vehiculo)
             throws DatoVehiculoInvalidoException, VehiculoDuplicadoException, IOException {
         if (vehiculo == null) {
-            throw new DatoVehiculoInvalidoException("El vehÃƒÂ­culo es obligatorio.");
+            throw new DatoVehiculoInvalidoException("El vehículo es obligatorio.");
         }
         if (indice.containsKey(vehiculo.getIdentificador())) {
             throw new VehiculoDuplicadoException(
-                    "Ya existe un vehÃƒÂ­culo con el identificador " + vehiculo.getIdentificador() + ".");
+                    "Ya existe un vehículo con el identificador " + vehiculo.getIdentificador() + ".");
         }
         repositorio.guardar(vehiculo);
         stock.add(vehiculo);
@@ -113,10 +113,10 @@ public class StockService {
     }
 
     /**
-     * Da de baja un vehÃƒÂ­culo por su identificador.
+     * Da de baja un vehículo por su identificador.
      *
-     * @param id identificador del vehÃƒÂ­culo a eliminar
-     * @throws VehiculoNoEncontradoException si no existe un vehÃƒÂ­culo con ese identificador
+     * @param id identificador del vehículo a eliminar
+     * @throws VehiculoNoEncontradoException si no existe un vehículo con ese identificador
      * @throws IOException                  si falla la persistencia
      */
     public void baja(String id) throws VehiculoNoEncontradoException, IOException {
@@ -127,11 +127,11 @@ public class StockService {
     }
 
     /**
-     * Busca un vehÃƒÂ­culo por su identificador.
+     * Busca un vehículo por su identificador.
      *
      * @param id identificador buscado
-     * @return el vehÃƒÂ­culo encontrado
-     * @throws VehiculoNoEncontradoException si no existe un vehÃƒÂ­culo con ese identificador
+     * @return el vehículo encontrado
+     * @throws VehiculoNoEncontradoException si no existe un vehículo con ese identificador
      * @throws IOException                  si falla la lectura del repositorio
      */
     public Vehiculo buscarPorId(String id) throws VehiculoNoEncontradoException, IOException {
@@ -149,20 +149,20 @@ public class StockService {
     /**
      * Devuelve una copia defensiva de todo el stock.
      *
-     * @return lista nueva con todos los vehÃƒÂ­culos
+     * @return lista nueva con todos los vehículos
      */
     public List<Vehiculo> listarTodos() {
         return new ArrayList<>(stock);
     }
 
     /**
-     * Modifica el valor comercial de un vehÃƒÂ­culo existente.
+     * Modifica el valor comercial de un vehículo existente.
      *
-     * @param id             identificador del vehÃƒÂ­culo
+     * @param id             identificador del vehículo
      * @param nuevoValor     nuevo valor comercial
-     * @throws VehiculoNoEncontradoException  si no existe un vehÃƒÂ­culo con ese identificador
-     * @throws DatoVehiculoInvalidoException  si el nuevo valor es invÃƒÂ¡lido
-     * @throws VehiculoDuplicadoException     si falla la persistencia por colisiÃƒÂ³n de identidad
+     * @throws VehiculoNoEncontradoException  si no existe un vehículo con ese identificador
+     * @throws DatoVehiculoInvalidoException  si el nuevo valor es inválido
+     * @throws VehiculoDuplicadoException     si falla la persistencia por colisión de identidad
      * @throws IOException                   si falla la persistencia
      */
     public void modificarValorComercial(String id, double nuevoValor)
@@ -176,13 +176,13 @@ public class StockService {
     }
 
     /**
-     * Modifica el kilometraje de un vehÃƒÂ­culo existente.
+     * Modifica el kilometraje de un vehículo existente.
      *
-     * @param id           identificador del vehÃƒÂ­culo
+     * @param id           identificador del vehículo
      * @param nuevoKm      nuevo kilometraje
-     * @throws VehiculoNoEncontradoException  si no existe un vehÃƒÂ­culo con ese identificador
-     * @throws DatoVehiculoInvalidoException  si el nuevo kilometraje es invÃƒÂ¡lido
-     * @throws VehiculoDuplicadoException     si falla la persistencia por colisiÃƒÂ³n de identidad
+     * @throws VehiculoNoEncontradoException  si no existe un vehículo con ese identificador
+     * @throws DatoVehiculoInvalidoException  si el nuevo kilometraje es inválido
+     * @throws VehiculoDuplicadoException     si falla la persistencia por colisión de identidad
      * @throws IOException                   si falla la persistencia
      */
     public void modificarKilometraje(String id, int nuevoKm)
@@ -196,10 +196,10 @@ public class StockService {
     }
 
     /**
-     * Filtra el stock por marca (coincidencia exacta, ignorando mayÃƒÂºsculas).
+     * Filtra el stock por marca (coincidencia exacta, ignorando mayúsculas).
      *
      * @param marca marca buscada
-     * @return lista nueva con los vehÃƒÂ­culos de esa marca
+     * @return lista nueva con los vehículos de esa marca
      */
     public List<Vehiculo> filtrarPorMarca(MarcaVehiculo marca) {
         List<Vehiculo> resultado = new ArrayList<>();
@@ -215,10 +215,10 @@ public class StockService {
     }
 
     /**
-     * Filtra el stock por condiciÃƒÂ³n comercial.
+     * Filtra el stock por condición comercial.
      *
-     * @param condicion condiciÃƒÂ³n buscada
-     * @return lista nueva con los vehÃƒÂ­culos de esa condiciÃƒÂ³n
+     * @param condicion condición buscada
+     * @return lista nueva con los vehículos de esa condición
      */
     public List<Vehiculo> filtrarPorCondicion(CondicionVehiculo condicion) {
         List<Vehiculo> resultado = new ArrayList<>();
@@ -234,10 +234,10 @@ public class StockService {
     }
 
     /**
-     * Filtra el stock por tipo de vehÃƒÂ­culo.
+     * Filtra el stock por tipo de vehículo.
      *
      * @param tipo tipo buscado
-     * @return lista nueva con los vehÃƒÂ­culos de ese tipo
+     * @return lista nueva con los vehículos de ese tipo
      */
     public List<Vehiculo> filtrarPorTipo(TipoVehiculo tipo) {
         List<Vehiculo> resultado = new ArrayList<>();
@@ -255,9 +255,9 @@ public class StockService {
     /**
      * Filtra el stock por rango de valor comercial (inclusivo en ambos extremos).
      *
-     * @param minimo valor mÃƒÂ­nimo
-     * @param maximo valor mÃƒÂ¡ximo
-     * @return lista nueva con los vehÃƒÂ­culos dentro del rango
+     * @param minimo valor mínimo
+     * @param maximo valor máximo
+     * @return lista nueva con los vehículos dentro del rango
      */
     public List<Vehiculo> filtrarPorRangoPrecio(double minimo, double maximo) {
         List<Vehiculo> resultado = new ArrayList<>();
@@ -273,10 +273,10 @@ public class StockService {
     }
 
     /**
-     * Indica si una marca estÃƒÂ¡ en uso en el stock.
+     * Indica si una marca está en uso en el stock.
      *
      * @param marca marca a consultar
-     * @return {@code true} si algÃƒÂºn vehÃƒÂ­culo del stock la utiliza
+     * @return {@code true} si algún vehículo del stock la utiliza
      */
     public boolean marcaEnUso(MarcaVehiculo marca) {
         if (marca == null) {
@@ -291,10 +291,10 @@ public class StockService {
     }
 
     /**
-     * Indica si una carrocerÃƒÂ­a estÃƒÂ¡ en uso en el stock.
+     * Indica si una carrocería está en uso en el stock.
      *
-     * @param carroceria carrocerÃƒÂ­a a consultar
-     * @return {@code true} si algÃƒÂºn vehÃƒÂ­culo del stock la utiliza
+     * @param carroceria carrocería a consultar
+     * @return {@code true} si algún vehículo del stock la utiliza
      */
     public boolean carroceriaEnUso(Carroceria carroceria) {
         if (carroceria == null) {
@@ -315,10 +315,10 @@ public class StockService {
     }
 
     /**
-     * Indica si un estilo de motocicleta estÃƒÂ¡ en uso en el stock.
+     * Indica si un estilo de motocicleta está en uso en el stock.
      *
      * @param estilo estilo a consultar
-     * @return {@code true} si algÃƒÂºn vehÃƒÂ­culo del stock lo utiliza
+     * @return {@code true} si algún vehículo del stock lo utiliza
      */
     public boolean estiloEnUso(EstiloMotocicleta estilo) {
         if (estilo == null) {

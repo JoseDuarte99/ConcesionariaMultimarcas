@@ -16,10 +16,10 @@ import negocio.modelo.MarcaVehiculo;
 import negocio.persistencia.RepositorioMarcas;
 
 /**
- * Gestiona el catÃƒÂ¡logo de marcas de vehÃƒÂ­culos en memoria y en disco.
+ * Gestiona el catálogo de marcas de vehículos en memoria y en disco.
  *
  * <p>Mantiene un {@link LinkedHashSet} en memoria para evitar duplicados y
- * conservar el orden de inserciÃƒÂ³n. La persistencia se delega en
+ * conservar el orden de inserción. La persistencia se delega en
  * {@link RepositorioMarcas}. No lee ni escribe por consola.</p>
  */
 public class MarcaService {
@@ -27,7 +27,7 @@ public class MarcaService {
     /** Repositorio de persistencia de las marcas. */
     private final RepositorioMarcas repositorio;
 
-    /** CatÃƒÂ¡logo en memoria, sin duplicados y con orden de inserciÃƒÂ³n. */
+    /** Catálogo en memoria, sin duplicados y con orden de inserción. */
     private final Set<MarcaVehiculo> marcas;
 
     /** Servicio de stock, usado para bloquear el borrado de marcas en uso. */
@@ -52,7 +52,7 @@ public class MarcaService {
 
     /**
      * Inyecta el servicio de stock, usado para bloquear el borrado de marcas
-     * que todavÃƒÂ­a estÃƒÂ¡n en uso.
+     * que todavía están en uso.
      *
      * @param stockService servicio de stock; puede ser nulo para desactivar el bloqueo
      */
@@ -61,9 +61,9 @@ public class MarcaService {
     }
 
     /**
-     * Carga las marcas desde el archivo a memoria, recreando el catÃƒÂ¡logo.
+     * Carga las marcas desde el archivo a memoria, recreando el catálogo.
      *
-     * @throws IOException si falla la lectura o la creaciÃƒÂ³n del archivo
+     * @throws IOException si falla la lectura o la creación del archivo
      */
     public void cargar() throws IOException {
         repositorio.asegurarArchivo();
@@ -74,7 +74,7 @@ public class MarcaService {
     }
 
     /**
-     * Devuelve una vista no modificable del catÃƒÂ¡logo en memoria.
+     * Devuelve una vista no modificable del catálogo en memoria.
      *
      * @return conjunto inmodificable de marcas
      */
@@ -83,20 +83,20 @@ public class MarcaService {
     }
 
     /**
-     * Devuelve una copia del catÃƒÂ¡logo como lista, ÃƒÂºtil para menÃƒÂºs numerados.
+     * Devuelve una copia del catálogo como lista, útil para menús numerados.
      *
-     * @return lista nueva con las marcas en orden de inserciÃƒÂ³n
+     * @return lista nueva con las marcas en orden de inserción
      */
     public List<MarcaVehiculo> listarMarcas() {
         return new ArrayList<>(marcas);
     }
 
     /**
-     * Agrega una nueva marca al catÃƒÂ¡logo y la persiste.
+     * Agrega una nueva marca al catálogo y la persiste.
      *
      * @param nombre nombre de la marca a agregar
      * @return la marca creada
-     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacÃƒÂ­o
+     * @throws DatoVehiculoInvalidoException si el nombre es nulo o vacío
      * @throws MarcaDuplicadaException      si la marca ya existe
      * @throws IOException                  si falla la persistencia
      */
@@ -116,11 +116,11 @@ public class MarcaService {
     }
 
     /**
-     * Elimina una marca existente del catÃƒÂ¡logo y reescribe el archivo.
+     * Elimina una marca existente del catálogo y reescribe el archivo.
      *
      * @param nombre nombre de la marca a eliminar
      * @throws MarcaNoEncontradaException si la marca no existe
-     * @throws MarcaEnUsoException      si la marca estÃƒÂ¡ en uso en el stock
+     * @throws MarcaEnUsoException      si la marca está en uso en el stock
      * @throws IOException               si falla la persistencia
      */
     public void eliminar(String nombre) throws MarcaNoEncontradaException, MarcaEnUsoException, IOException {
@@ -128,7 +128,7 @@ public class MarcaService {
         try {
             buscada = new MarcaVehiculo(nombre);
         } catch (DatoVehiculoInvalidoException causa) {
-            throw new MarcaNoEncontradaException("La marca no es vÃƒÂ¡lida: " + nombre, causa);
+            throw new MarcaNoEncontradaException("La marca no es válida: " + nombre, causa);
         }
 
         MarcaVehiculo existente = null;

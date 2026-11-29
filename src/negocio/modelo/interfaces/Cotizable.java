@@ -1,16 +1,16 @@
 package negocio.modelo.interfaces;
 
 /**
- * Contrato de comportamiento para vehÃƒÂ­culos susceptibles de cotizaciÃƒÂ³n.
+ * Contrato de comportamiento para vehículos susceptibles de cotización.
  *
- * <p>La interfaz define quÃƒÂ© debe saber hacer una entidad del dominio, sin
- * indicar cÃƒÂ³mo lo hace. Las subclases concretas de {@code Vehiculo} serÃƒÂ¡n
- * las responsables de implementar el cÃƒÂ¡lculo.</p>
+ * <p>La interfaz define qué debe saber hacer una entidad del dominio, sin
+ * indicar cómo lo hace. Las subclases concretas de {@code Vehiculo} serán
+ * las responsables de implementar el cálculo.</p>
  */
 public interface Cotizable {
 
     /**
-     * Calcula el valor comercial estimado del vehÃƒÂ­culo.
+     * Calcula el valor comercial estimado del vehículo.
      *
      * @return valor comercial estimado, mayor o igual que cero
      */

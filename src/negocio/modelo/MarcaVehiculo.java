@@ -8,22 +8,22 @@ import negocio.excepciones.DatoVehiculoInvalidoException;
 import negocio.util.FormatoTexto;
 
 /**
- * Representa una marca comercial de vehÃƒÂ­culos del catÃƒÂ¡logo de la concesionaria.
+ * Representa una marca comercial de vehículos del catálogo de la concesionaria.
  *
- * <p>Se distingue por su nombre, que no puede ser nulo ni estar vacÃƒÂ­o. La
- * igualdad y el cÃƒÂ³digo hash se calculan de forma insensible a mayÃƒÂºsculas y
- * minÃƒÂºsculas (y sin espacios perifÃƒÂ©ricos), de modo que dos marcas con el mismo
- * nombre en distinta capitalizaciÃƒÂ³n se consideren duplicadas en el catÃƒÂ¡logo.</p>
+ * <p>Se distingue por su nombre, que no puede ser nulo ni estar vacío. La
+ * igualdad y el código hash se calculan de forma insensible a mayúsculas y
+ * minúsculas (y sin espacios periféricos), de modo que dos marcas con el mismo
+ * nombre en distinta capitalización se consideren duplicadas en el catálogo.</p>
  *
- * <p>Es una entidad de valor: su identidad estÃƒÂ¡ dada ÃƒÂºnicamente por el nombre
+ * <p>Es una entidad de valor: su identidad está dada únicamente por el nombre
  * normalizado, por lo que es apta para usarse como elemento de un
- * {@link java.util.Set} y como clave de comparaciÃƒÂ³n.</p>
+ * {@link java.util.Set} y como clave de comparación.</p>
  *
- * <p><b>PatrÃƒÂ³n POJO / JavaBean parcial:</b> implementa {@link Serializable} y
+ * <p><b>Patrón POJO / JavaBean parcial:</b> implementa {@link Serializable} y
  * ofrece un constructor sin argumentos. Se omiten setters para mantener la
- * inmutabilidad del valor. La serializaciÃƒÂ³n no se utiliza en la prÃƒÂ¡ctica:
+ * inmutabilidad del valor. La serialización no se utiliza en la práctica:
  * la persistencia se realiza en archivos de texto (data/marcas.txt), por lo
- * que Serializable no cumple ninguna funciÃƒÂ³n operativa.</p>
+ * que Serializable no cumple ninguna función operativa.</p>
  */
 public class MarcaVehiculo implements Serializable {
 
@@ -48,12 +48,12 @@ public class MarcaVehiculo implements Serializable {
     /**
      * Construye una marca validando su nombre.
      *
-     * @param nombre nombre de la marca; no puede ser nulo ni vacÃƒÂ­o
+     * @param nombre nombre de la marca; no puede ser nulo ni vacío
      * @throws DatoVehiculoInvalidoException si el nombre es nulo o solo contiene espacios
      */
     public MarcaVehiculo(String nombre) throws DatoVehiculoInvalidoException {
         if (nombre == null || nombre.trim().isEmpty()) {
-            throw new DatoVehiculoInvalidoException("La marca no puede estar vacÃƒÂ­a.");
+            throw new DatoVehiculoInvalidoException("La marca no puede estar vacía.");
         }
         this.nombre = FormatoTexto.aMinusculas(nombre);
     }
@@ -69,9 +69,9 @@ public class MarcaVehiculo implements Serializable {
 
     /**
      * Devuelve la forma normalizada del nombre, usada para comparaciones e
-     * igualdad insensible a mayÃƒÂºsculas.
+     * igualdad insensible a mayúsculas.
      *
-     * @return nombre en minÃƒÂºsculas y sin espacios perifÃƒÂ©ricos
+     * @return nombre en minúsculas y sin espacios periféricos
      */
     private String normalizado() {
         return nombre.toLowerCase(Locale.ROOT);
@@ -96,9 +96,9 @@ public class MarcaVehiculo implements Serializable {
     }
 
     /**
-     * CÃƒÂ³digo hash coherente con {@link #equals(Object)}.
+     * Código hash coherente con {@link #equals(Object)}.
      *
-     * @return cÃƒÂ³digo hash del nombre normalizado
+     * @return código hash del nombre normalizado
      */
     @Override
     public int hashCode() {

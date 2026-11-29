@@ -9,45 +9,45 @@ import negocio.util.FormatoTexto;
 /**
  * Estilo visual compartido por todas las pantallas de la consola.
  *
- * <p>Centraliza el ancho, los bordes, el centrado, la normalizaciÃ³n ASCII, el
- * formato de columnas y los catÃ¡logos. No lee datos, no guarda estado y no
- * contiene reglas de negocio: es una clase de utilidades estÃ¡ticas.</p>
+ * <p>Centraliza el ancho, los bordes, el centrado, la normalización ASCII, el
+ * formato de columnas y los catálogos. No lee datos, no guarda estado y no
+ * contiene reglas de negocio: es una clase de utilidades estáticas.</p>
  */
 public final class EstiloConsola {
 
-    /** Ancho Ãºnico de todas las lÃ­neas de la interfaz. */
+    /** Ancho único de todas las líneas de la interfaz. */
     public static final int ANCHO = 100;
 
-    /** Prefijo de una operaciÃ³n exitosa. */
+    /** Prefijo de una operación exitosa. */
     public static final String OK = "[OK] ";
 
-    /** Prefijo de una validaciÃ³n o un error de negocio. */
+    /** Prefijo de una validación o un error de negocio. */
     public static final String ERROR = "[ERROR] ";
 
-    /** Prefijo de una alerta no bloqueante o un estado vacÃ­o. */
+    /** Prefijo de una alerta no bloqueante o un estado vacío. */
     public static final String AVISO = "[AVISO] ";
 
-    /** Prefijo de una aclaraciÃ³n de flujo o una cancelaciÃ³n. */
+    /** Prefijo de una aclaración de flujo o una cancelación. */
     public static final String INFO = "[INFO] ";
 
-    /** Separador de lÃ­nea dependiente de la plataforma. */
+    /** Separador de línea dependiente de la plataforma. */
     private static final String LS = System.lineSeparator();
 
     /** Ancho reservado para las etiquetas de los formularios y detalles. */
     private static final int ANCHO_ETIQUETA = 19;
 
-    /** Cantidad mÃ¡xima de columnas de un catÃ¡logo. */
+    /** Cantidad máxima de columnas de un catálogo. */
     private static final int MAX_COLUMNAS = 5;
 
-    /** Evita la instanciaciÃ³n de una clase utilitaria. */
+    /** Evita la instanciación de una clase utilitaria. */
     private EstiloConsola() {
     }
 
     /**
-     * Arma una lÃ­nea completa repitiendo un carÃ¡cter.
+     * Arma una línea completa repitiendo un carácter.
      *
-     * @param caracter carÃ¡cter de la lÃ­nea
-     * @return lÃ­nea de {@link #ANCHO} caracteres
+     * @param caracter carácter de la línea
+     * @return línea de {@link #ANCHO} caracteres
      */
     public static String linea(char caracter) {
         StringBuilder sb = new StringBuilder(ANCHO);
@@ -58,7 +58,7 @@ public final class EstiloConsola {
     }
 
     /**
-     * LÃ­nea de separaciÃ³n interna con {@code -}.
+     * Línea de separación interna con {@code -}.
      *
      * @return separador de ancho completo
      */
@@ -67,7 +67,7 @@ public final class EstiloConsola {
     }
 
     /**
-     * LÃ­nea de cierre con {@code =}.
+     * Línea de cierre con {@code =}.
      *
      * @return cierre de ancho completo
      */
@@ -76,10 +76,10 @@ public final class EstiloConsola {
     }
 
     /**
-     * Arma un encabezado de tres lÃ­neas con el tÃ­tulo centrado.
+     * Arma un encabezado de tres líneas con el título centrado.
      *
-     * @param texto tÃ­tulo de la pantalla
-     * @return cierre, tÃ­tulo centrado y cierre, separados por salto de lÃ­nea
+     * @param texto título de la pantalla
+     * @return cierre, título centrado y cierre, separados por salto de línea
      */
     public static String titulo(String texto) {
         String limpio = aAscii(texto);
@@ -87,7 +87,7 @@ public final class EstiloConsola {
     }
 
     /**
-     * Centra un texto dentro del ancho estÃ¡ndar.
+     * Centra un texto dentro del ancho estándar.
      *
      * @param texto texto a centrar
      * @return texto con relleno a la izquierda y sin espacios finales
@@ -110,7 +110,7 @@ public final class EstiloConsola {
      * Convierte un texto a ASCII para poder medirlo y alinearlo en consola.
      *
      * <p>Los acentos se separan con {@link Normalizer} y se descartan las
-     * marcas diacrÃ­ticas. Los caracteres sin equivalente ASCII se reemplazan
+     * marcas diacríticas. Los caracteres sin equivalente ASCII se reemplazan
      * por {@code ?}. El dato original del modelo no se modifica.</p>
      *
      * @param valor texto original; puede ser nulo
@@ -131,7 +131,7 @@ public final class EstiloConsola {
             } else if (codigo == '\n' || codigo == '\r' || codigo == '\t') {
                 sb.append(' ');
             } else if (Character.getType(codigo) == Character.NON_SPACING_MARK) {
-                // Marca diacrÃ­tica ya separada por Normalizer: se descarta.
+                // Marca diacrítica ya separada por Normalizer: se descarta.
             } else {
                 sb.append(reemplazoAscii(codigo));
             }
@@ -140,9 +140,9 @@ public final class EstiloConsola {
     }
 
     /**
-     * Devuelve el reemplazo ASCII de un carÃ¡cter sin descomposiciÃ³n NFD.
+     * Devuelve el reemplazo ASCII de un carácter sin descomposición NFD.
      *
-     * @param codigo punto de cÃ³digo original
+     * @param codigo punto de código original
      * @return texto ASCII equivalente o {@code "?"}
      */
     private static String reemplazoAscii(int codigo) {
@@ -209,7 +209,7 @@ public final class EstiloConsola {
     }
 
     /**
-     * Ajusta un valor numÃ©rico a una columna alineada a la derecha.
+     * Ajusta un valor numérico a una columna alineada a la derecha.
      *
      * @param valor texto original
      * @param ancho ancho de la columna
@@ -227,7 +227,7 @@ public final class EstiloConsola {
      * Recorta un texto al ancho indicado, agregando {@code ...} si sobra.
      *
      * @param valor texto ASCII
-     * @param ancho ancho mÃ¡ximo
+     * @param ancho ancho máximo
      * @return texto recortado
      */
     private static String truncar(String valor, int ancho) {
@@ -242,7 +242,7 @@ public final class EstiloConsola {
      *
      * @param etiqueta nombre del campo
      * @param valor    valor del campo
-     * @return lÃ­nea con sangrÃ­a, etiqueta y valor
+     * @return línea con sangría, etiqueta y valor
      */
     public static String campo(String etiqueta, String valor) {
         String etiquetaLimpia = texto(etiqueta, ANCHO_ETIQUETA);
@@ -255,23 +255,23 @@ public final class EstiloConsola {
     }
 
     /**
-     * Formatea un valor comercial con el formato Ãºnico del proyecto.
+     * Formatea un valor comercial con el formato único del proyecto.
      *
      * @param valor valor comercial
-     * @return representaciÃ³n con separador de miles y dos decimales
+     * @return representación con separador de miles y dos decimales
      */
     public static String formatearMoneda(double valor) {
         return FormatoTexto.formatearValor(valor);
     }
 
     /**
-     * Arma un catÃ¡logo numerado de hasta cinco columnas.
+     * Arma un catálogo numerado de hasta cinco columnas.
      *
-     * <p>El ancho de cada columna se calcula con el texto ASCII mÃ¡s largo. La
-     * Ãºltima columna de cada fila no lleva espacios finales.</p>
+     * <p>El ancho de cada columna se calcula con el texto ASCII más largo. La
+     * última columna de cada fila no lleva espacios finales.</p>
      *
      * @param opciones textos de las opciones, sin numerar
-     * @return catÃ¡logo listo para imprimir; vacÃ­o si no hay opciones
+     * @return catálogo listo para imprimir; vacío si no hay opciones
      */
     public static String catalogo(List<String> opciones) {
         if (opciones == null || opciones.isEmpty()) {

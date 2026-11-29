@@ -1,7 +1,7 @@
 package negocio.excepciones;
 
 /**
- * Se lanza cuando se intenta eliminar una marca que todavÃƒÂ­a estÃƒÂ¡ en uso en el stock.
+ * Se lanza cuando se intenta eliminar una marca que todavía está en uso en el stock.
  */
 public class MarcaEnUsoException extends Exception {
     private static final long serialVersionUID = 1L;

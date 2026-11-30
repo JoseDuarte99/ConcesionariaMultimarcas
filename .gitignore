@@ -1,6 +1,5 @@
 # Archivos compilados y empaquetados de Java
 *.class
-*.jar
 *.war
 *.ear
 hs_err_pid*

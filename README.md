@@ -90,6 +90,18 @@ javac -d out -sourcepath src src/diseno/Main.java
 java -cp out diseno.Main
 ```
 
+**Empaquetar un nuevo JAR (opcional, tras cambiar código):**
+
+```powershell
+if (Test-Path out) { Remove-Item -Recurse -Force out }
+New-Item -ItemType Directory -Force -Path out | Out-Null
+javac -d out -sourcepath src src/diseno/Main.java
+"Main-Class: diseno.Main" | Out-File -Encoding ASCII manifest.txt
+jar cfm ConcesionariaMultimarcas.jar manifest.txt -C out .
+Remove-Item manifest.txt
+Remove-Item -Recurse -Force out
+```
+
 **Ejecutar el JAR empaquetado (Windows):**
 
 ```bat
